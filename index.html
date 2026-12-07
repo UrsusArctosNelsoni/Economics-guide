@@ -2,7 +2,7 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Economics Field Guide</title>
 <style>
 :root{--ink:#202f2b;--green:#116651;--orange:#ad4926;--line:#d4d9ce;--paper:#faf9f3;color:var(--ink);background:var(--paper);font:16px/1.55 "Instrument Sans",system-ui,sans-serif}*{box-sizing:border-box}body{margin:0}header{background:#173f35;color:white;padding:16px max(5vw,calc((100vw - 1300px)/2));font:600 20px Georgia,serif;display:flex;align-items:center;gap:14px}header b{font:28px Georgia;color:#ccdd90}main{max-width:1360px;margin:auto;display:grid;grid-template-columns:220px 1fr;gap:5%;padding:38px 4% 60px}nav{border-right:1px solid var(--line);padding-right:16px}nav h2,.eyebrow,small{font:700 11px/1.5 system-ui;letter-spacing:.13em;text-transform:uppercase;color:var(--green)}nav h2{margin:24px 0 8px}nav a{display:block;color:inherit;text-decoration:none;padding:8px 10px;border-radius:5px;font-size:14px}nav a[aria-current=page]{background:#e2ecda;color:#18513e;font-weight:700}article{min-width:0}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,serif;font-weight:normal;line-height:1.15}h1{font-size:clamp(38px,5vw,72px);letter-spacing:-.055em;margin:8px 0}h2{font-size:29px}.intro{max-width:68ch;color:#48584e;font-size:17px}.lab{margin-top:25px;background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden}.labhead{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.labhead h2{font-size:24px}button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);border-radius:5px;padding:6px 12px;background:white}button:hover,nav a:hover{background:#eef3e8}.grid{display:grid;grid-template-columns:1.55fr 1fr}.plot{background:#f5f7ef;display:flex;align-items:center;padding:12px}.plot svg{width:100%;height:auto}.controls{padding:20px}.control{display:block;margin:0 0 16px;font-size:14px;font-weight:600}.control output{float:right;color:var(--green)}input{display:block;width:100%;accent-color:var(--green);margin:10px 0}.readout{border-top:1px solid var(--line);padding:14px 22px;background:#f5f7ef;font-variant-numeric:tabular-nums}.lesson{margin:22px 0;padding-left:18px;border-left:4px solid #abc477}.lesson p,details p{margin-top:5px}details{border-block-start:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600}.next{display:inline-block;margin-top:16px;color:var(--green)}select{width:100%;padding:8px;font:inherit}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #ba652f;outline-offset:2px}@media(max-width:800px){main{display:block;padding-top:16px}nav{border:0;border-bottom:1px solid var(--line);padding:0 0 12px;margin-bottom:18px}nav h2{display:inline-block;margin:3px 7px}nav a{display:inline-block;font-size:12px;padding:3px 7px}}@media(max-width:620px){.grid{display:block}.controls{padding:15px}.labhead{padding:12px}.labhead h2{font-size:20px}}
-</style>
+.reading{max-width:72ch;margin:30px 0 32px;padding-top:22px;border-top:1px solid var(--line)}.reading h2{margin-bottom:20px}.reading h3{font:650 17px/1.4 system-ui;margin:20px 0 5px}.reading p{line-height:1.65}</style>
 <header><b aria-hidden="true">∿</b> Economics Field Guide</header><main><nav aria-label="Chapters"></nav><article id="chapter"></article></main><script>
 'use strict';
 // Lesson controls define the slider range, default value and display unit.
@@ -51,11 +51,149 @@ function simulate(id,v){
 }
 const nav=document.querySelector('nav'),article=document.querySelector('article');
 nav.innerHTML=chapters.map((l,i)=>(i===0?'<h2>Microeconomics</h2>':i===3?'<h2>Macroeconomics</h2>':'')+'<a href="#'+l.slug+'">'+l.title+'</a>').join('');
+const readings = {
+  "markets": [
+    "How does a market settle on a price?",
+    [
+      [
+        "Read a curve",
+        "Start with one good, one market, and one time period. Demand tells you how many units buyers would purchase at each possible price, holding income, tastes, and alternatives fixed. Supply asks the same question of sellers, holding costs and technology fixed. On the coffee chart, read price vertically and daily cups horizontally."
+      ],
+      [
+        "Find the clearing price",
+        "Pick a price below the intersection. At that price buyers want more cups than sellers offer. Queues or empty shelves give sellers room to raise prices. Above the intersection, unsold cups give them reason to cut prices. At equilibrium the two planned quantities agree. This adjustment assumes prices can move."
+      ],
+      [
+        "Decide which curve moves",
+        "Ask whether people would buy or sell a different quantity at the old price. If a nearby office opens, more people want coffee even at yesterday’s price, shifting demand right. The higher price that follows encourages cafés to sell more along their existing supply curve. If beans become dearer instead, cafés offer fewer cups at every price. Price rises again, but this time sales fall."
+      ]
+    ]
+  ],
+  "elasticity": [
+    "How sensitive are buyers to price?",
+    [
+      [
+        "Measure a percentage response",
+        "Price elasticity of demand compares the percentage change in quantity demanded with the percentage change in the good’s own price, holding other influences fixed. Demand usually falls when price rises, so the signed elasticity is negative. This guide displays its magnitude. A value of 2 means a small 1% price rise cuts quantity by about 2%."
+      ],
+      [
+        "Explain the sensitivity",
+        "Buyers who can switch to a close substitute can walk away from a price increase. Demand for one brand of petrol may therefore be more elastic than demand for petrol overall. Time matters too. A commuter may have to drive tomorrow but can arrange a carpool over the next year."
+      ],
+      [
+        "Translate it into revenue",
+        "Revenue equals price times units sold. Starting at $10 and 100 units, a small price rise gains money on the units still sold and loses money on the sales that disappear. Below an elasticity magnitude of 1, the price effect wins. Above 1, the quantity effect wins. To infer profit, you also need to know what it costs to supply those units."
+      ]
+    ]
+  ],
+  "tax": [
+    "How can buyers and sellers share one tax?",
+    [
+      [
+        "Follow one sale",
+        "Suppose a ticket costs a fan $34 and the venue must send $8 to the government for that ticket. The venue keeps $26. The $8 gap between what the buyer pays and what the seller receives is called a tax wedge. Buyers decide using $34. Sellers decide using $26."
+      ],
+      [
+        "Compare both prices with the original price",
+        "If the same ticket sold for $30 before the tax, fans pay $4 more and venues keep $4 less on each remaining sale. This division is the economic incidence of the tax. The legal responsibility to send the payment tells you who transfers the cash. To find who bears the cost, compare prices before and after."
+      ],
+      [
+        "Look for the side that can walk away",
+        "If fans have many alternatives, a small increase in the ticket price costs the venue many sales. The venue absorbs more of the tax to retain customers. In a competitive market the less elastic side generally bears the larger share. Some trades also disappear. Government revenue equals the tax times the number of tickets still sold."
+      ]
+    ]
+  ],
+  "gdp": [
+    "How does spending measure domestic production?",
+    [
+      [
+        "Set the boundary",
+        "Gross domestic product measures the market value of final goods and services produced inside a country during a period. Final means purchased for use or investment. Counting both the flour a baker buys and the full loaf price would count the flour twice. A used bicycle was produced in an earlier period, though a dealer’s service in reselling it can be newly produced."
+      ],
+      [
+        "Classify the spending",
+        "In Y = C + I + G + X − M, C is household consumption. I is investment in newly produced capital, housing, and inventories. Buying an existing share changes ownership and adds no new capital good. G covers government purchases such as teaching services or a new bridge. A pension payment is a transfer. When the recipient spends it on groceries, that purchase enters C."
+      ],
+      [
+        "Reconcile spending with where goods were made",
+        "Exports (X) add domestic output purchased abroad. Imports (M) remove foreign production already counted in spending. A household buying a fully imported $500 bike adds $500 to C and $500 to M, leaving GDP unchanged if there is no domestic retail margin. A domestic shop’s separately charged assembly service would count."
+      ],
+      [
+        "Interpret a change in GDP",
+        "The equation records what happened. It does not by itself tell you how firms or households will respond to policy. Nominal GDP uses current prices, so it can rise when prices rise. Real GDP adjusts for price changes to track the volume produced."
+      ]
+    ]
+  ],
+  "rates": [
+    "What does an interest rate actually buy?",
+    [
+      [
+        "Separate money from purchasing power",
+        "The nominal rate measures growth in the number of dollars owed or saved. Inflation measures the percentage rise in the price of a representative basket over a period. To compare the two, use the same period. If a $100 deposit grows to $105 while a $100 basket rises to $103, the saver can afford 105 ÷ 103 baskets, about 1.9% more than before."
+      ],
+      [
+        "Distinguish a plan from an outcome",
+        "Before you lend or borrow, future inflation is uncertain. Subtracting expected inflation from the nominal rate gives an approximate expected real rate. Once the period ends, actual inflation tells you the realized return. Unexpected inflation reduces the purchasing power of payments on an existing fixed-rate loan, benefiting the borrower at the lender’s expense."
+      ],
+      [
+        "Connect the rate to the economy",
+        "When a central bank raises its policy rate, banks and markets may pass higher rates through to new loans. If expected inflation stays steady, financing becomes more expensive in real terms. Some firms postpone equipment purchases and some households delay spending. That can slow demand and ease inflation pressure over time. The deposit experiment isolates the purchasing-power calculation."
+      ]
+    ]
+  ],
+  "payments": [
+    "How is a country’s spending abroad financed?",
+    [
+      [
+        "Start with residents and a period",
+        "The balance of payments records transactions between residents and nonresidents over a period. The current account includes trade in goods and services, primary income such as cross-border interest and dividends, and secondary income such as remittances. A country can import more than it exports and still run a current-account surplus if its net income from abroad is large enough."
+      ],
+      [
+        "Trace the other entry",
+        "Imagine a resident imports a machine worth 10 and the foreign supplier lets the buyer pay next year. The import lowers the current account by 10. The supplier now holds a claim on the resident, so the country’s foreign liabilities rise by 10. One transaction creates both entries, even though no cash changes hands today."
+      ],
+      [
+        "Read the sign before interpreting the number",
+        "The experiment labels financing from abroad as a positive net inflow. The IMF financial-account balance uses net purchases of foreign assets minus net increases in liabilities, so the supplier loan contributes −10 there. With a zero capital account and no measurement discrepancy, the current and financial account balances match under that convention. The separate capital account covers items such as debt forgiveness."
+      ],
+      [
+        "Connect the accounts to GDP",
+        "Exports less imports appears in both GDP and the current account. Cross-border income and transfers also enter the current account. Financing tells you how the transactions were settled. To judge a deficit, ask what was financed, how productive it is, and when obligations come due."
+      ]
+    ]
+  ],
+  "trilemma": [
+    "Why can a central bank fully choose only two goals?",
+    [
+      [
+        "Define the three commitments",
+        "A fixed exchange rate is a promise to keep the domestic currency at a chosen price against an anchor currency. Free capital movement lets investors move funds across borders. Monetary independence lets the central bank set interest rates for domestic conditions. The impossible trinity describes the tension among these commitments."
+      ],
+      [
+        "Follow an investor under a peg",
+        "Suppose the anchor country pays 5% and the home country cuts its rate to 2%. With similar risk, free capital movement, and a credible peg, investors have an incentive to sell home currency and buy foreign assets. To defend the peg, the home central bank can buy home currency with foreign reserves. Persistent outflows can exhaust those reserves."
+      ],
+      [
+        "Identify what can adjust",
+        "With a peg and open capital markets, domestic rates generally have to follow the anchor. With open markets and an independent rate, the exchange rate can move, changing the expected return on foreign assets. With a peg and an independent rate, controls can restrict cross-border trades. Real economies choose degrees of each commitment, so the triangle is a benchmark for reasoning through pressure on a currency."
+      ]
+    ]
+  ]
+};
+
+function chapterReading(slug) {
+  const [question, sections] = readings[slug];
+  const paragraphs = sections.map(([heading, explanation]) =>
+    '<h3>' + heading + '</h3><p>' + explanation + '</p>'
+  ).join('');
+  return '<section class="reading"><h2>' + question + '</h2>' + paragraphs + '</section>';
+}
+
 function render(){
  const i=Math.max(0,chapters.findIndex(l=>'#'+l.slug===location.hash)),l=chapters[i];
  nav.querySelectorAll('a').forEach((a,j)=>{if(j===i)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  const controls=l.controls?l.controls.map(([name,min,max,value,unit,step],j)=>'<label class="control">'+name+' <output id="out'+j+'"></output><input type="range" min="'+min+'" max="'+max+'" value="'+value+'" step="'+(step||1)+'"></label>').join(''):'<label class="control">Policy commitments<select>'+pairs.map((p,j)=>'<option value="'+j+'">'+p+'</option>').join('')+'</select></label>';
- article.innerHTML='<div class="eyebrow">'+(i<3?'Microeconomics':'Macroeconomics')+' / Chapter '+(i+1)+' of 7</div><h1>'+l.title+'</h1><p class="intro">'+l.intro+'</p><section class="lab"><div class="labhead"><h2>'+l.lab+'</h2><button type="button">Reset</button></div><div class="grid"><div class="plot"></div><div class="controls">'+controls+'<small>Try it</small><p>'+l.try+'</p></div></div><p class="readout" aria-live="polite"></p></section><div class="lesson"><small>Takeaway</small><p>'+l.learn+'</p></div><details><summary>Inside the model</summary><p>'+l.math+'</p></details><details><summary>Check your intuition</summary><p>'+l.q+'</p><details><summary>Reveal answer</summary><p>'+l.a+'</p></details></details><a class="next" href="#'+chapters[(i+1)%chapters.length].slug+'">'+(i===6?'Return to':'Next chapter ·')+' '+chapters[(i+1)%chapters.length].title+' →</a>';
+ article.innerHTML='<div class="eyebrow">'+(i<3?'Microeconomics':'Macroeconomics')+' / Chapter '+(i+1)+' of 7</div><h1>'+l.title+'</h1><p class="intro">'+l.intro+'</p>'+chapterReading(l.slug)+'<section class="lab"><div class="labhead"><h2>'+l.lab+'</h2><button type="button">Reset</button></div><div class="grid"><div class="plot"></div><div class="controls">'+controls+'<small>Try it</small><p>'+l.try+'</p></div></div><p class="readout" aria-live="polite"></p></section><div class="lesson"><small>Takeaway</small><p>'+l.learn+'</p></div><details><summary>Inside the model</summary><p>'+l.math+'</p></details><details><summary>Check your intuition</summary><p>'+l.q+'</p><details><summary>Reveal answer</summary><p>'+l.a+'</p></details></details><a class="next" href="#'+chapters[(i+1)%chapters.length].slug+'">'+(i===6?'Return to':'Next chapter ·')+' '+chapters[(i+1)%chapters.length].title+' →</a>';
  const inputs=[...article.querySelectorAll('input,select')];
  function update(){const values=inputs.map(el=>Number(el.value));l.controls?.forEach(([, , , , unit],j)=>{article.querySelector('#out'+j).value=unit==='$'?'$'+values[j]:values[j]+unit});const [chart,result]=simulate(l.slug,values);article.querySelector('.plot').innerHTML=chart;article.querySelector('.readout').innerHTML=result}
  inputs.forEach(el=>el.addEventListener('input',update));article.querySelector('button').onclick=()=>{inputs.forEach((el,j)=>el.value=l.controls?l.controls[j][3]:0);update()};update();
