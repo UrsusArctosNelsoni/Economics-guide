@@ -10,7 +10,7 @@
 .desktop-list{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;padding-bottom:12px}.mobile-list{display:none}
 @media(max-width:800px){.desktop-list{display:none}.mobile-list{display:grid;gap:4px;font-weight:600}.mobile-list select{background:white;border:1px solid var(--line);border-radius:5px;color:var(--ink)}}
 @media(max-width:520px){.reference dl div{display:block}.reference dd{margin-top:3px}.reference dl{padding:0 14px}.reference h3{overflow-wrap:anywhere}}
-</style>
+.track-path{padding-left:1.3em}.track-path li{margin:10px 0}.track-path a{color:var(--green);font-weight:600}</style>
 <header><b aria-hidden="true">∿</b> Economics Field Guide</header><main><nav aria-label="Chapters"></nav><article id="chapter"></article></main><script>
 'use strict';
 // Lesson controls define the slider range, default value and display unit.
@@ -113,6 +113,7 @@ const outlines = [
   [
     "Microeconomics",
     [
+      "micro-introduction",
       "trade",
       "markets",
       "elasticity",
@@ -126,6 +127,7 @@ const outlines = [
   [
     "Macroeconomics",
     [
+      "macro-introduction",
       "gdp",
       "prices",
       "labor",
@@ -377,6 +379,81 @@ chapters.push(...[
     "a": "It stays constant because the numerator and denominator grow in the same proportion."
   }
 ]);
+const introductions = [
+  {
+    "slug": "micro-introduction",
+    "title": "Introduction to microeconomics",
+    "intro": "A bakery has one oven and a queue at the door. Should it bake another tray, raise its price, or turn some customers away? Microeconomics studies how households and firms make choices like these and how their choices fit together in a market.",
+    "question": "How do economists reason about a choice?",
+    "steps": [
+      [
+        "Identify the constraint",
+        "An hour of oven time used for bread cannot also be used for pastries. The opportunity cost of baking bread is the value of the best alternative use of that hour."
+      ],
+      [
+        "Compare the next unit",
+        "Suppose one more tray would earn $30 and use $18 of ingredients and extra labor. If the oven would otherwise sit idle, baking adds $12. If pastries could earn a contribution of $15 in the same slot, choosing bread gives up $3 compared with pastries."
+      ],
+      [
+        "Follow the response through the market",
+        "Now suppose flour becomes more expensive for every bakery in town. At yesterday’s bread price, some trays are no longer worth baking. Supply shifts inward. If demand holds steady, a higher market price encourages buyers to take fewer loaves and producers to supply some of the missing ones."
+      ]
+    ],
+    "q": "If the town buys fewer loaves after flour costs rise, did demand shift?",
+    "a": "The cost increase shifted supply. If buyers’ incomes, tastes and alternatives stayed the same, the higher bread price moved them along their existing demand curve.",
+    "path": [
+      [
+        "trade",
+        "Start with scarce resources and the gains from trade."
+      ],
+      [
+        "markets",
+        "Use supply, demand and elasticity to predict prices and sales."
+      ],
+      [
+        "welfare",
+        "Trace who gains and who loses when market rules change."
+      ]
+    ]
+  },
+  {
+    "slug": "macro-introduction",
+    "title": "Introduction to macroeconomics",
+    "intro": "A loaf of bread costs more this month. Is the whole economy experiencing inflation? Macroeconomics studies patterns across markets, including changes in total production, employment, purchasing power and trade with the rest of the world.",
+    "question": "How do you get from a headline to an economic explanation?",
+    "steps": [
+      [
+        "Choose the measure",
+        "A flour shortage can raise the price of bread relative to other goods. To measure inflation, track the change in the price of a representative basket. Bread contributes according to its weight. If bread is 2% of a fixed basket and its price rises 10% while all other prices stay put, the basket costs just 0.2% more."
+      ],
+      [
+        "Separate quantities from prices",
+        "If a country produces the same number of loaves at a higher price, the money value of its bread output rises. Its physical output is unchanged. Real GDP adjusts for price changes so you can ask whether the economy is actually producing more."
+      ],
+      [
+        "Connect spending, income and policy",
+        "One household can save more by buying less. If many households cut spending together, shops may lose sales, cut staff hours and pay less income. Whether total saving rises depends on how firms, government and foreign buyers respond. This feedback is one reason an individual decision can have a different economy-wide outcome."
+      ]
+    ],
+    "q": "Energy prices jump once and then stay high. Must that same jump keep annual inflation high?",
+    "a": "It raises measured inflation while the comparison period includes the jump. Once both years in the comparison have the higher price, energy contributes no further inflation from that jump alone. The price level can remain high.",
+    "path": [
+      [
+        "gdp",
+        "Measure production, prices and employment."
+      ],
+      [
+        "cycle",
+        "Diagnose shocks and follow the response of policymakers."
+      ],
+      [
+        "payments",
+        "Connect domestic spending to international finance."
+      ]
+    ]
+  }
+];
+chapters.push(...introductions);
 const orderedSlugs = outlines.flatMap(([, slugs]) => slugs);
 chapters.sort((left,right) => orderedSlugs.indexOf(left.slug) - orderedSlugs.indexOf(right.slug));
 const readings = {
@@ -1019,13 +1096,32 @@ function chapterReading(slug) {
     '<section class="worked"><h3>Worked example</h3><p>'+example+'</p></section></section>';
 }
 
+function renderIntroduction(chapter, track) {
+  const sections = chapter.steps.map(([title, body]) =>
+    '<section class="concept"><h3>'+title+'</h3><p>'+body+'</p></section>'
+  ).join('');
+  const path = chapter.path.map(([slug, purpose]) =>
+    '<li><a href="#'+slug+'">'+bySlug.get(slug).title+'</a><br>'+purpose+'</li>'
+  ).join('');
+  article.innerHTML = '<div class="eyebrow">'+track+' / Introduction</div><h1>'+chapter.title+'</h1><p class="intro">'+chapter.intro+'</p>'+
+    '<section class="reading"><h2>'+chapter.question+'</h2>'+sections+
+    '<div class="worked"><h3>Check your reasoning</h3><p>'+chapter.q+'</p><details><summary>Reveal answer</summary><p>'+chapter.a+'</p></details></div>'+
+    '<h3>Where to go from here</h3><ul class="track-path">'+path+'</ul></section>'+
+    '<a class="next" href="#'+chapter.path[0][0]+'">Begin with '+bySlug.get(chapter.path[0][0]).title+' →</a>';
+}
+
 function render(){
  const i=Math.max(0,chapters.findIndex(l=>'#'+l.slug===location.hash)),l=chapters[i];
  chapterPicker.value = l.slug;
  const track = outlines.find(([,slugs]) => slugs.includes(l.slug))[0];
  nav.querySelectorAll('a').forEach((a,j)=>{if(j===i)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if (l.steps) {
+   renderIntroduction(l, track);
+   return;
+ }
+ const lessons = chapters.filter(chapter => !chapter.steps);
  const controls=l.controls?l.controls.map(([name,min,max,value,unit,step],j)=>'<label class="control">'+name+' <output id="out'+j+'"></output><input type="range" min="'+min+'" max="'+max+'" value="'+value+'" step="'+(step||1)+'"></label>').join(''):'<label class="control">Policy commitments<select>'+pairs.map((p,j)=>'<option value="'+j+'">'+p+'</option>').join('')+'</select></label>';
- article.innerHTML='<div class="eyebrow">'+track+' / Chapter '+(i+1)+' of '+chapters.length+'</div><h1>'+l.title+'</h1><p class="intro">'+l.intro+'</p>'+chapterReading(l.slug)+'<section class="lab"><div class="labhead"><h2>'+l.lab+'</h2><button type="button">Reset</button></div><div class="grid"><div class="plot"></div><div class="controls">'+controls+'<small>Try it</small><p>'+l.try+'</p></div></div><p class="readout" aria-live="polite"></p></section><div class="lesson"><small>Takeaway</small><p>'+l.learn+'</p></div><details><summary>Inside the model</summary><p>'+l.math+'</p></details><details><summary>Check your intuition</summary><p>'+l.q+'</p><details><summary>Reveal answer</summary><p>'+l.a+'</p></details></details><a class="next" href="#'+chapters[(i+1)%chapters.length].slug+'">'+(i===chapters.length-1?'Return to':'Next chapter ·')+' '+chapters[(i+1)%chapters.length].title+' →</a>';
+ article.innerHTML='<div class="eyebrow">'+track+' / Chapter '+(lessons.indexOf(l)+1)+' of '+lessons.length+'</div><h1>'+l.title+'</h1><p class="intro">'+l.intro+'</p>'+chapterReading(l.slug)+'<section class="lab"><div class="labhead"><h2>'+l.lab+'</h2><button type="button">Reset</button></div><div class="grid"><div class="plot"></div><div class="controls">'+controls+'<small>Try it</small><p>'+l.try+'</p></div></div><p class="readout" aria-live="polite"></p></section><div class="lesson"><small>Takeaway</small><p>'+l.learn+'</p></div><details><summary>Inside the model</summary><p>'+l.math+'</p></details><details><summary>Check your intuition</summary><p>'+l.q+'</p><details><summary>Reveal answer</summary><p>'+l.a+'</p></details></details><a class="next" href="#'+chapters[(i+1)%chapters.length].slug+'">'+(i===chapters.length-1?'Return to':'Next chapter ·')+' '+chapters[(i+1)%chapters.length].title+' →</a>';
  const inputs=[...article.querySelectorAll('input,select')];
  function update(){const values=inputs.map(el=>Number(el.value));l.controls?.forEach(([, , , , unit],j)=>{article.querySelector('#out'+j).value=unit==='$'?'$'+values[j]:values[j]+unit});const [chart,result]=simulate(l.slug,values);article.querySelector('.plot').innerHTML=chart;article.querySelector('.readout').innerHTML=result}
  inputs.forEach(el=>el.addEventListener('input',update));article.querySelector('button').onclick=()=>{inputs.forEach((el,j)=>el.value=l.controls?l.controls[j][3]:0);update()};update();
