@@ -2,7 +2,15 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Economics Field Guide</title>
 <style>
 :root{--ink:#202f2b;--green:#116651;--orange:#ad4926;--line:#d4d9ce;--paper:#faf9f3;color:var(--ink);background:var(--paper);font:16px/1.55 "Instrument Sans",system-ui,sans-serif}*{box-sizing:border-box}body{margin:0}header{background:#173f35;color:white;padding:16px max(5vw,calc((100vw - 1300px)/2));font:600 20px Georgia,serif;display:flex;align-items:center;gap:14px}header b{font:28px Georgia;color:#ccdd90}main{max-width:1360px;margin:auto;display:grid;grid-template-columns:220px 1fr;gap:5%;padding:38px 4% 60px}nav{border-right:1px solid var(--line);padding-right:16px}nav h2,.eyebrow,small{font:700 11px/1.5 system-ui;letter-spacing:.13em;text-transform:uppercase;color:var(--green)}nav h2{margin:24px 0 8px}nav a{display:block;color:inherit;text-decoration:none;padding:8px 10px;border-radius:5px;font-size:14px}nav a[aria-current=page]{background:#e2ecda;color:#18513e;font-weight:700}article{min-width:0}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,serif;font-weight:normal;line-height:1.15}h1{font-size:clamp(38px,5vw,72px);letter-spacing:-.055em;margin:8px 0}h2{font-size:29px}.intro{max-width:68ch;color:#48584e;font-size:17px}.lab{margin-top:25px;background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden}.labhead{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.labhead h2{font-size:24px}button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);border-radius:5px;padding:6px 12px;background:white}button:hover,nav a:hover{background:#eef3e8}.grid{display:grid;grid-template-columns:1.55fr 1fr}.plot{background:#f5f7ef;display:flex;align-items:center;padding:12px}.plot svg{width:100%;height:auto}.controls{padding:20px}.control{display:block;margin:0 0 16px;font-size:14px;font-weight:600}.control output{float:right;color:var(--green)}input{display:block;width:100%;accent-color:var(--green);margin:10px 0}.readout{border-top:1px solid var(--line);padding:14px 22px;background:#f5f7ef;font-variant-numeric:tabular-nums}.lesson{margin:22px 0;padding-left:18px;border-left:4px solid #abc477}.lesson p,details p{margin-top:5px}details{border-block-start:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600}.next{display:inline-block;margin-top:16px;color:var(--green)}select{width:100%;padding:8px;font:inherit}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #ba652f;outline-offset:2px}@media(max-width:800px){main{display:block;padding-top:16px}nav{border:0;border-bottom:1px solid var(--line);padding:0 0 12px;margin-bottom:18px}nav h2{display:inline-block;margin:3px 7px}nav a{display:inline-block;font-size:12px;padding:3px 7px}}@media(max-width:620px){.grid{display:block}.controls{padding:15px}.labhead{padding:12px}.labhead h2{font-size:20px}}
-.reading{max-width:72ch;margin:30px 0 32px;padding-top:22px;border-top:1px solid var(--line)}.reading h2{margin-bottom:20px}.reading h3{font:650 17px/1.4 system-ui;margin:20px 0 5px}.reading p{line-height:1.65}</style>
+.reading{max-width:72ch;margin:30px 0 32px;padding-top:22px;border-top:1px solid var(--line)}.reading h2{margin-bottom:20px}.reading h3{font:650 17px/1.4 system-ui;margin:20px 0 5px}.reading p{line-height:1.65}
+.reference{margin:24px 0;background:#eef3e9;border:1px solid #cad9c8;border-radius:10px;overflow:hidden}
+.reading .reference h3{margin:0;padding:16px 20px;font:600 clamp(19px,2.5vw,26px)/1.35 Georgia,serif;color:#173f35;border-bottom:1px solid #cad9c8}
+.reference dl{margin:0;padding:0 20px}.reference dl div{display:grid;grid-template-columns:minmax(120px,32%) 1fr;gap:16px;padding:11px 0}.reference dl div+div{border-top:1px solid #d4dfd3}.reference dt{font-weight:650}.reference dd{margin:0}
+.worked{margin-top:22px;padding:16px 20px;border-left:4px solid #bd824c;background:#f6eee2}.reading .worked h3{margin:0 0 6px}
+.desktop-list{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;padding-bottom:12px}.mobile-list{display:none}
+@media(max-width:800px){.desktop-list{display:none}.mobile-list{display:grid;gap:4px;font-weight:600}.mobile-list select{background:white;border:1px solid var(--line);border-radius:5px;color:var(--ink)}}
+@media(max-width:520px){.reference dl div{display:block}.reference dd{margin-top:3px}.reference dl{padding:0 14px}.reference h3{overflow-wrap:anywhere}}
+</style>
 <header><b aria-hidden="true">∿</b> Economics Field Guide</header><main><nav aria-label="Chapters"></nav><article id="chapter"></article></main><script>
 'use strict';
 // Lesson controls define the slider range, default value and display unit.
@@ -40,6 +48,58 @@ function bars(rows,limit,signed=false){
 function simulate(id,v){
  const [a,b,c,d,e]=v;
  switch(id){
+ case 'trade': {
+   const ana = a - 2, ben = 4 - a;
+   return [bars([['Ana · gain',ana],['Ben · gain',ben]],4,true),
+     'At '+fmt(a)+' reports per scan, Ana gains '+fmt(ana)+' and Ben gains '+fmt(ben)+' report equivalents. '+(ana<0||ben<0?'One side would decline this trade.':'Both can accept these terms.')];
+ }
+ case 'costs': {
+   const quantity = Math.max(0,Math.min(7,1+Math.floor((a-10)/4)));
+   const revenue = a*quantity, variable = 10*quantity+2*quantity*(quantity-1);
+   return [bars([['Revenue',revenue],['Variable cost',variable],['Fixed rent',b]],240),
+     'Bake '+quantity+' batches. Operating profit after rent is $'+fmt(revenue-variable-b)+'. Closing today would yield $'+fmt(-b)+'.'];
+ }
+ case 'welfare': {
+   const price = Math.min(25,a), supply = 2*price, demand = 100-2*price;
+   return [bars([['Buyers request',demand],['Sellers offer',supply],['Tickets traded',supply]],100),
+     'Tickets sell at $'+price+'. Shortage: '+(demand-supply)+' tickets. Sales lost versus equilibrium: '+(50-supply)+'.'];
+ }
+ case 'power': {
+   const competitive = 100-a, monopoly = competitive/2;
+   return [bars([['Competitive output',competitive],['Monopoly output',monopoly]],100),
+     'A single-price monopolist sells '+fmt(monopoly)+' units at $'+fmt(100-monopoly)+'. Under competition, '+fmt(competitive)+' units sell at $'+a+'.'];
+ }
+ case 'spillovers': {
+   const efficient = 70-a;
+   return [bars([['Market output',70],['Efficient output',efficient]],80),
+     'Counting $'+a+' of harm per unit raises social marginal cost to $'+(30+a)+'. The market produces '+a+' units beyond the efficient quantity of '+efficient+'.'];
+ }
+ case 'labor': {
+   const workforce = 70-a, unemployment = 100*(10-a)/workforce;
+   return [bars([['Unemployment %',unemployment],['Participation %',workforce],['Employment ratio %',60]],100),
+     'Of 100 working-age adults, 60 work and '+(10-a)+' seek work. Unemployment is '+fmt(unemployment)+'% of the labor force.'];
+ }
+ case 'prices': {
+   const basket = 4*a+b;
+   return [bars([['Base basket',100],['Current basket',basket]],180),
+     'Four meals cost $'+4*a+' and a pass costs $'+b+'. The basket costs $'+basket+', a '+fmt(basket-100)+'% change from the base period.'];
+ }
+ case 'cycle': {
+   const output = 100+(a-b)/2, price = 100+(a+b)/2;
+   return [bars([['Real output',output],['Price level',price],['Potential output',100]],125),
+     'Output index '+fmt(output)+' gives an output gap of '+fmt(output-100)+'%. Price index: '+fmt(price)+' (baseline 100).'];
+ }
+ case 'policy': {
+   const total = a/(1-b);
+   return [bars([['Initial purchases',a],['Next round',a*b],['All rounds',total]],Math.max(25,total)),
+     'The multiplier is '+fmt(1/(1-b))+'. An initial $'+a+' generates $'+fmt(total)+' in cumulative extra output, including those first purchases.'];
+ }
+ case 'growth': {
+   const output = 100*Math.pow(1+a/100,b);
+   return [bars([['Starting output',100],['Final output',output]],Math.max(150,output)),
+     'After '+b+' years the real output index is '+fmt(output)+', a cumulative increase of '+fmt(output-100)+'%.'];
+ }
+
  case 'markets':{const p=(100+a-b)/4,q=b+2*p;return [curves(140,70,'Quantity · cups per day','Price · $ per cup',[['Demand',orange,x=>(100+a-x)/2],['Supply',green,x=>(x-b)/2]],[q,p]),'Market clears at <strong>$'+fmt(p)+'</strong> per cup and <strong>'+fmt(q)+' cups</strong> per day.']}
  case 'elasticity':{const qty=p=>100*Math.pow(p/10,-b),q=qty(a);return [curves(20,Math.max(150,qty(5)),'Unit price · $','Quantity · units',[['Demand',orange,p=>qty(Math.max(0.5,p))]],[a,q]),'At $'+a+', buyers take '+fmt(q)+' units. Revenue is <strong>$'+fmt(q*a)+'</strong> versus $1,000 at the original price.']}
  case 'tax':{const paid=30+2*a/(2+b),net=paid-a;return [bars([['Buyer pays',paid],['Seller keeps',net],['Original price',30]],50),'Buyers bear $'+fmt(paid-30)+' per ticket and sellers bear $'+fmt(30-net)+'. Sales fall from 100 to <strong>'+fmt(100-b*(paid-30))+'</strong> tickets.']}
@@ -49,8 +109,276 @@ function simulate(id,v){
  case 'trilemma':{const off=[2,1,0][a],dots=[[230,55],[115,210],[345,210]];let g='';dots.forEach(([x,y],i)=>{let j=(i+1)%3;g+=line(x,y,...dots[j],i!==off&&j!==off?green:'#cdd6cb',4)});dots.forEach(([x,y],i)=>{g+='<circle cx="'+x+'" cy="'+y+'" r="11" fill="'+(i===off?'#bdc5ba':green)+'"/>'+label(x,i===0?31:243,goals[i],'middle')});return [svg(g,pairs[a]),policy[a]]}
  }
 }
-const nav=document.querySelector('nav'),article=document.querySelector('article');
-nav.innerHTML=chapters.map((l,i)=>(i===0?'<h2>Microeconomics</h2>':i===3?'<h2>Macroeconomics</h2>':'')+'<a href="#'+l.slug+'">'+l.title+'</a>').join('');
+const outlines = [
+  [
+    "Microeconomics",
+    [
+      "trade",
+      "markets",
+      "elasticity",
+      "costs",
+      "welfare",
+      "tax",
+      "power",
+      "spillovers"
+    ]
+  ],
+  [
+    "Macroeconomics",
+    [
+      "gdp",
+      "prices",
+      "labor",
+      "growth",
+      "cycle",
+      "rates",
+      "policy",
+      "payments",
+      "trilemma"
+    ]
+  ]
+];
+chapters.push(...[
+  {
+    "slug": "trade",
+    "title": "Opportunity cost & trade",
+    "lab": "Price a scan in reports",
+    "intro": "A hospital has one afternoon and two jobs. Assigning the fastest person to every task sounds sensible until you count the work that person must give up.",
+    "controls": [
+      [
+        "Reports per scan traded",
+        1,
+        5,
+        3,
+        "",
+        0.25
+      ]
+    ],
+    "try": "Set the price to 4. Which worker still gains?",
+    "learn": "Compare relative costs before comparing productivity levels.",
+    "math": "Each person trades one scan at the selected price. Bars show gains measured in reports against producing it personally.",
+    "q": "What changes if Ben learns to perform two scans an hour?",
+    "a": "His cost falls to 2 reports per scan, equal to Ana’s. The model’s specialization gain disappears."
+  },
+  {
+    "slug": "costs",
+    "title": "Costs & the output decision",
+    "lab": "Open the bakery",
+    "intro": "A bakery owes rent for the day whether it opens or closes. The next batch and the next lease are different decisions.",
+    "controls": [
+      [
+        "Price per batch",
+        6,
+        34,
+        18,
+        "$"
+      ],
+      [
+        "Daily rent",
+        0,
+        40,
+        20,
+        "$"
+      ]
+    ],
+    "try": "Raise rent while holding price steady. Compare chosen output with profit.",
+    "learn": "An unavoidable fixed cost changes profit but leaves the marginal output decision unchanged.",
+    "math": "Up to seven batches cost $10, $14, $18 and then $4 more per successive batch. Include a batch whose marginal cost equals price.",
+    "q": "Why are two and three batches equally profitable at $18?",
+    "a": "The third adds exactly $18 in revenue and cost, so it leaves profit unchanged."
+  },
+  {
+    "slug": "power",
+    "title": "Competition & market power",
+    "lab": "Compare market structures",
+    "intro": "A competitive grower accepts the going price. A sole supplier facing a downward-sloping demand curve can choose its price, but buyers still choose how much to purchase.",
+    "controls": [
+      [
+        "Unit production cost",
+        0,
+        80,
+        20,
+        "$"
+      ]
+    ],
+    "try": "Raise cost and compare both output levels.",
+    "learn": "A seller with market power weighs the price cut on existing sales when choosing output.",
+    "math": "Linear inverse demand P = 100 − Q, continuous output, constant unit cost c, and zero fixed costs. Monopoly Q = (100 − c)/2. Competitive Q = 100 − c.",
+    "q": "Would $100 be the most profitable price?",
+    "a": "At $100 buyers demand zero units. The highest feasible price need not maximize profit."
+  },
+  {
+    "slug": "spillovers",
+    "title": "Externalities & public goods",
+    "lab": "Account for pollution",
+    "intro": "A factory and its customers both gain from a sale. People downstream may bear a cost even though they never enter the transaction.",
+    "controls": [
+      [
+        "Damage per unit",
+        0,
+        50,
+        20,
+        "$"
+      ]
+    ],
+    "try": "Increase damage. See how the unpriced market quantity compares with the efficient quantity.",
+    "learn": "The size of the external cost determines which marginal trades are worth making.",
+    "math": "Demand is P = 100 − Q and private marginal cost is $30. Damage per unit is constant.",
+    "q": "Does efficiency always require zero pollution?",
+    "a": "No. In this model some output creates benefits greater than its full social cost."
+  },
+  {
+    "slug": "labor",
+    "title": "Employment & unemployment",
+    "lab": "Follow the job seekers",
+    "intro": "A labor-market headline gives a fraction. Its interpretation depends on who enters the denominator.",
+    "controls": [
+      [
+        "Seekers leaving search",
+        0,
+        10,
+        0,
+        ""
+      ]
+    ],
+    "try": "Move five seekers out of the labor force. Track all three rates.",
+    "learn": "Use the denominator and participation rate to interpret an unemployment headline.",
+    "math": "Fixed population of 100. Sixty people are employed, ten initially unemployed, and thirty initially outside the labor force.",
+    "q": "What if those five seekers found jobs instead?",
+    "a": "The labor force would stay at 70, employment would rise to 65, and unemployment would fall to 5/70, or 7.1%."
+  },
+  {
+    "slug": "welfare",
+    "title": "Surplus & price controls",
+    "lab": "Cap the ticket price",
+    "intro": "A city caps the ticket price for a sold-out event. A cheap ticket is valuable only to someone who can get one.",
+    "controls": [
+      [
+        "Maximum ticket price",
+        5,
+        45,
+        20,
+        "$"
+      ]
+    ],
+    "try": "Move the ceiling above $25. Look for the point where changing the rule stops changing sales.",
+    "learn": "Always compare the legal limit with the market-clearing price first.",
+    "math": "Daily demand Q = 100 − 2P and supply Q = 2P. No black market, rationing costs or government purchases.",
+    "q": "Would raising a $15 ceiling to $20 increase or reduce sales?",
+    "a": "It raises supply from 30 to 40. Both ceilings bind, so all additional tickets can be sold."
+  },
+  {
+    "slug": "prices",
+    "title": "Price indexes & inflation",
+    "lab": "Price a fixed basket",
+    "intro": "A price level measures the cost of a basket. Inflation measures how quickly that level changes.",
+    "controls": [
+      [
+        "Meal price",
+        5,
+        20,
+        10,
+        "$"
+      ],
+      [
+        "Ride pass price",
+        30,
+        90,
+        60,
+        "$"
+      ]
+    ],
+    "try": "Raise meals to $11, then reset and raise the pass to $66. Compare the effect of the same percentage increase.",
+    "learn": "A price change matters in proportion to the item’s weight in household spending.",
+    "math": "Quantities are fixed at four meals and one ride pass. Prices are compared with a $100 base-period basket.",
+    "q": "Prices rose 8% last year and 3% this year. Are prices now lower?",
+    "a": "The basket still costs more than last year. Its rate of increase slowed."
+  },
+  {
+    "slug": "cycle",
+    "title": "Aggregate demand & supply",
+    "lab": "Distinguish two shocks",
+    "intro": "A fall in output can begin with buyers cutting purchases or firms facing higher costs. Prices help distinguish the two stories.",
+    "controls": [
+      [
+        "Demand shift",
+        -20,
+        20,
+        0,
+        ""
+      ],
+      [
+        "Cost shock",
+        -20,
+        20,
+        0,
+        ""
+      ]
+    ],
+    "try": "Apply a cost shock first, then a demand shock. Follow the price and output indexes separately.",
+    "learn": "The direction of prices alongside output helps identify the shock under the model’s assumptions.",
+    "math": "Stylized index equations: demand Y = 200 + demand shift − P, short-run supply Y = P − cost shock. Potential is fixed at 100. The price index is a level, not an annual inflation rate.",
+    "q": "Could a lower output reading alone identify the shock?",
+    "a": "No. Weak demand and higher production costs can both reduce output."
+  },
+  {
+    "slug": "policy",
+    "title": "Fiscal & monetary policy",
+    "lab": "Follow the spending rounds",
+    "intro": "A government order pays a contractor directly. A rate cut first changes financing conditions. The timing and size of the effects can differ.",
+    "controls": [
+      [
+        "Initial purchases",
+        0,
+        20,
+        10,
+        "$"
+      ],
+      [
+        "MPC",
+        0,
+        0.9,
+        0.5,
+        "",
+        0.05
+      ]
+    ],
+    "try": "Raise the MPC. Compare the first round with total additional output.",
+    "learn": "Secondary spending rounds depend on how much additional income is spent domestically.",
+    "math": "Closed economy with fixed prices, spare capacity, no taxes and no offset from interest rates. This is an illustrative multiplier rather than a forecast.",
+    "q": "At MPC = 0.5, what would an equal $10 transfer do in this model?",
+    "a": "Households initially spend $5. With the same subsequent rounds, the total output increase is $10."
+  },
+  {
+    "slug": "growth",
+    "title": "Productivity & long-run growth",
+    "lab": "Compound productivity gains",
+    "intro": "An economy can grow by adding workers or by producing more for each hour worked. Those paths have different implications for output per person.",
+    "controls": [
+      [
+        "Annual productivity growth",
+        0,
+        5,
+        2,
+        "%"
+      ],
+      [
+        "Years elapsed",
+        1,
+        30,
+        10,
+        ""
+      ]
+    ],
+    "try": "Compare 2% and 3% over ten years, then thirty. Watch the cumulative difference.",
+    "learn": "Distinguish a higher level of output today from a higher sustained growth rate.",
+    "math": "Hours and population stay fixed. Output index equals 100 × (1 + growth/100) raised to the number of years.",
+    "q": "If population and total real GDP each grow 2%, what happens to GDP per person?",
+    "a": "It stays constant because the numerator and denominator grow in the same proportion."
+  }
+]);
+const orderedSlugs = outlines.flatMap(([, slugs]) => slugs);
+chapters.sort((left,right) => orderedSlugs.indexOf(left.slug) - orderedSlugs.indexOf(right.slug));
 const readings = {
   "markets": [
     "How does a market settle on a price?",
@@ -109,10 +437,6 @@ const readings = {
       [
         "Set the boundary",
         "Gross domestic product measures the market value of final goods and services produced inside a country during a period. Final means purchased for use or investment. Counting both the flour a baker buys and the full loaf price would count the flour twice. A used bicycle was produced in an earlier period, though a dealer’s service in reselling it can be newly produced."
-      ],
-      [
-        "Classify the spending",
-        "In Y = C + I + G + X − M, C is household consumption. I is investment in newly produced capital, housing, and inventories. Buying an existing share changes ownership and adds no new capital good. G covers government purchases such as teaching services or a new bridge. A pension payment is a transfer. When the recipient spends it on groceries, that purchase enters C."
       ],
       [
         "Reconcile spending with where goods were made",
@@ -178,22 +502,530 @@ const readings = {
         "With a peg and open capital markets, domestic rates generally have to follow the anchor. With open markets and an independent rate, the exchange rate can move, changing the expected return on foreign assets. With a peg and an independent rate, controls can restrict cross-border trades. Real economies choose degrees of each commitment, so the triangle is a benchmark for reasoning through pressure on a currency."
       ]
     ]
+  ],
+  "trade": [
+    "Why trade with someone who takes longer at everything?",
+    [
+      [
+        "Start with the scarce resource",
+        "With fixed staff hours, more scans mean fewer reports. A production possibilities frontier traces the most you can produce of one service for each quantity of the other. Inside it, some resources are idle or poorly matched. Its slope measures the opportunity cost of an extra unit."
+      ],
+      [
+        "Compare the trade-offs",
+        "Absolute advantage belongs to the faster producer. Comparative advantage belongs to the producer who sacrifices less of the other good. Compare both workers in the same units before assigning tasks."
+      ],
+      [
+        "Find a price both sides accept",
+        "Specialization creates a potential gain. A trade price between the two opportunity costs can divide that gain. Switching costs, quality differences and capacity constraints can shrink it."
+      ]
+    ]
+  ],
+  "costs": [
+    "Should a firm keep producing when it makes a loss?",
+    [
+      [
+        "Separate the time horizons",
+        "Fixed costs stay constant over the output range being considered. Variable costs change with output. A sunk cost has already been incurred and cannot be recovered. A fixed lease may be avoidable at renewal even if today’s rent is unavoidable."
+      ],
+      [
+        "Choose the next batch",
+        "A competitive bakery takes the market price as given. Producing another batch earns that price and incurs its marginal cost. Expand while the next batch adds more revenue than cost. Rising marginal cost may reflect overtime or a crowded oven."
+      ],
+      [
+        "Check whether to operate",
+        "If revenue covers variable cost, opening contributes toward unavoidable rent. Over the longer run the bakery must cover all economic costs, including the value of the owner’s time and capital."
+      ]
+    ]
+  ],
+  "power": [
+    "Why might a seller deliberately limit sales?",
+    [
+      [
+        "Trace the marginal sale",
+        "To sell another unit, a single-price monopolist must generally lower the price paid by existing buyers too. Marginal revenue therefore falls below the price of the extra unit. A competitive price taker faces no such price cut on previous sales."
+      ],
+      [
+        "Find quantity, then price",
+        "With rising or constant marginal cost and falling marginal revenue, the profit maximum occurs where the two meet, provided operating is worthwhile. Read the price buyers will pay for that quantity from demand. Entry barriers such as patents or control of infrastructure help sustain market power."
+      ],
+      [
+        "Count the trades forgone",
+        "Between monopoly output and competitive output, buyers value additional units above their resource cost. Those gains are forgone. Some consumer surplus on units still sold becomes producer surplus. These two effects have different welfare implications."
+      ]
+    ]
+  ],
+  "spillovers": [
+    "When does the market price miss part of the cost?",
+    [
+      [
+        "Draw the boundary around everyone affected",
+        "An externality is an uncompensated effect on another party. With pollution, marginal social cost includes private production cost and the harm from the next unit. Some units profitable to the firm cost society more than buyers value them."
+      ],
+      [
+        "Align incentives at the margin",
+        "A per-unit charge equal to marginal external harm at the efficient quantity can bring private and social choices together. Measuring damage is difficult, and a charge per unit of pollution can target abatement more precisely than a charge on output."
+      ],
+      [
+        "Recognize a different failure",
+        "A public good is nonrival (one more user leaves it available to others) and nonexcludable (keeping nonpayers out is difficult). Flood warnings illustrate both traits. Free riding can lead to underprovision. A fish stock is instead a common resource because one fisher’s catch leaves fewer fish for others."
+      ]
+    ]
+  ],
+  "labor": [
+    "Can unemployment fall without anyone finding work?",
+    [
+      [
+        "Sort people by activity",
+        "Split the working-age population into employed, unemployed, and outside the labor force. In this simplified survey, unemployed people have no job, are available, and actively seek work. A person who wants a job but stops looking moves outside the labor force."
+      ],
+      [
+        "Distinguish the causes",
+        "Frictional unemployment arises during search and matching. Structural unemployment reflects mismatches such as skills or location. Cyclical unemployment increases when weak aggregate demand leads firms to cut hiring. The same measured rate can call for very different responses."
+      ],
+      [
+        "Read three indicators together",
+        "Compare unemployment with participation and employment relative to population. Falling unemployment with rising employment suggests hiring. Falling unemployment with steady employment and lower participation suggests search exits. Population ageing or education can also move participation."
+      ]
+    ]
+  ],
+  "welfare": [
+    "Who gets the goods when a legal price cannot clear the market?",
+    [
+      [
+        "Measure gains from exchange",
+        "Consumer surplus is the gap between willingness to pay and price for the units purchased. Producer surplus is revenue above the variable opportunity cost of the units sold. In a competitive market without spillovers, trading up to the intersection exhausts the mutually beneficial trades."
+      ],
+      [
+        "Test whether the rule binds",
+        "A ceiling caps the permitted price. Below equilibrium, buyers want more tickets and sellers offer fewer. A ceiling above equilibrium has no effect in this model. A floor works in the opposite direction and can create excess supply when set above equilibrium."
+      ],
+      [
+        "Track allocation as well as price",
+        "When supply is short, waiting, lotteries or connections may decide who buys. Some buyers gain from a lower price while others lose access. The shortage measures unsatisfied demand at the capped price. It differs from the number of sales lost relative to equilibrium."
+      ]
+    ]
+  ],
+  "prices": [
+    "How can inflation fall while groceries keep getting dearer?",
+    [
+      [
+        "Build a basket",
+        "Select quantities for a reference household and price them in each period. A product with a large spending share moves the index more than one rarely bought. An index of 110 with base 100 means the basket costs 10% more than in the base period."
+      ],
+      [
+        "Compare adjacent periods",
+        "Inflation divides the change in the index by the starting index for the interval. An index moving from 110 to 115 implies 4.5% inflation. Slower positive inflation is disinflation. A decline in the overall price level is deflation."
+      ],
+      [
+        "Choose a measure for the question",
+        "A consumer price index tracks purchases by households and can include imports. The GDP deflator covers domestically produced final output and its composition can change. Individual experience varies with spending patterns. Fixed baskets can miss substitution toward cheaper goods."
+      ]
+    ]
+  ],
+  "cycle": [
+    "Why can inflation rise during a downturn?",
+    [
+      [
+        "Build the demand side",
+        "Aggregate demand relates total planned purchases of domestic output to the price level. Consumption, investment, government purchases and net exports contribute. Holding other forces fixed, tighter financing or a loss of confidence can shift planned spending down at each price level."
+      ],
+      [
+        "Separate capacity from current production",
+        "Potential output is the sustainable level given labor, capital and technology. In the short run some wages and prices adjust slowly, so firms can vary production as sales change. Running persistently above capacity creates cost pressure."
+      ],
+      [
+        "Diagnose a shock",
+        "A contraction in demand typically reduces both output and the price level relative to baseline. An adverse short-run supply shock, such as dearer imported energy, reduces output while raising prices. Stimulating demand after a supply shock can recover some output at the cost of additional price pressure."
+      ]
+    ]
+  ],
+  "policy": [
+    "How does a policy decision reach spending and jobs?",
+    [
+      [
+        "Follow the fiscal rounds",
+        "Government purchases become suppliers’ revenue and workers’ income. Recipients spend a fraction of each extra dollar, creating income for others. A transfer works first through disposable income, so only the portion recipients spend enters demand immediately."
+      ],
+      [
+        "Follow a monetary decision",
+        "The policy rate influences other rates, credit conditions, asset prices and sometimes the exchange rate. Higher expected real borrowing costs can discourage housing and business investment. Long-term rates also reflect expectations and risk, so pass-through varies."
+      ],
+      [
+        "Identify the constraints",
+        "Spare capacity makes it easier for firms to meet new orders. Near full capacity, more demand can push up prices or crowd out other spending. Taxes, imports, monetary responses and implementation lags all affect the realized fiscal multiplier. A budget deficit is a flow over a period. Government debt is a stock at a date."
+      ]
+    ]
+  ],
+  "growth": [
+    "What makes higher living standards sustainable?",
+    [
+      [
+        "Decompose output",
+        "Real output is hours worked times real output per hour. Adding workers or hours can lift total GDP with little gain per resident if population also grows. GDP per person is an average and does not describe distribution, unpaid work or environmental costs."
+      ],
+      [
+        "Explain gains per hour",
+        "Capital deepening gives workers more or better equipment. Human capital adds skills. Technology and organization help turn the same inputs into more output. Adding identical machines to a fixed workforce generally yields diminishing extra output. Innovation can raise the productivity of both workers and capital."
+      ],
+      [
+        "Separate recovery from trend",
+        "Reopening idle factories can generate rapid growth for a few years. Sustaining growth after spare capacity is used requires a growing workforce, capital accumulation or productivity gains. Small differences in annual productivity growth compound over long horizons."
+      ]
+    ]
   ]
 };
+const references = {
+  "markets": {
+    "formula": "At equilibrium, quantity demanded = quantity supplied",
+    "terms": [
+      [
+        "Demand",
+        "At each possible price, how much would buyers purchase?"
+      ],
+      [
+        "Supply",
+        "At that same price, how much would sellers offer?"
+      ],
+      [
+        "Equilibrium",
+        "The price where the two planned quantities match."
+      ]
+    ],
+    "example": "At $20, buyers want 60 cups and cafés offer 40. At $30, buyers want 40 and cafés offer 60. At $25 both plan 50. Now add an office that buys 20 cups at every price. At $25 there is a 20-cup shortage. At the new $30 price, buyers want 60 and cafés offer 60. Both sides helped close the original gap."
+  },
+  "elasticity": {
+    "formula": "Elasticity magnitude = |% change in quantity ÷ % change in price|",
+    "terms": [
+      [
+        "Below 1 · inelastic",
+        "Quantity changes by a smaller percentage than price."
+      ],
+      [
+        "Equal to 1 · unit elastic",
+        "The percentage responses match locally."
+      ],
+      [
+        "Above 1 · elastic",
+        "Quantity changes by a larger percentage than price."
+      ]
+    ],
+    "example": "For a large price change, use midpoint percentages to compare two observations. If price rises from $10 to $12 and quantity falls from 100 to 80, the changes are 2/11 and −20/90. Their ratio in magnitude is about 1.22. Revenue falls from $1,000 to $960. This calculation assumes other demand conditions stayed fixed."
+  },
+  "tax": {
+    "formula": "Tax per ticket = buyer price − seller price",
+    "terms": [
+      [
+        "Buyer burden",
+        "New buyer price minus the original market price."
+      ],
+      [
+        "Seller burden",
+        "Original market price minus the new seller receipt."
+      ],
+      [
+        "Government revenue",
+        "Tax per ticket times tickets actually sold."
+      ]
+    ],
+    "example": "At the default $8 tax, sales fall from 100 to 92. Government collects $736. The eight lost trades also matter. Under the lab’s straight-line curves, the lost gains from trade form a triangle worth ½ × 8 lost tickets × $8 wedge = $32. Tax revenue is a transfer and is accounted for separately from that efficiency loss."
+  },
+  "gdp": {
+    "formula": "Y = C + I + G + (X − M)",
+    "terms": [
+      [
+        "Y · Gross domestic product",
+        "Value of final production within the country during the period."
+      ],
+      [
+        "+ C · Consumption",
+        "Households’ final spending on goods and services, such as food or dental care. New homes enter investment."
+      ],
+      [
+        "+ I · Investment",
+        "Business equipment, construction including new housing, and changes in inventories. Buying an existing share transfers ownership."
+      ],
+      [
+        "+ G · Government purchases",
+        "Public consumption and investment, such as teachers’ services and bridge construction. Pension payments are transfers. Recipients’ subsequent purchases can enter consumption."
+      ],
+      [
+        "+ X · Exports",
+        "Domestic goods and services bought by nonresidents, including spending by visiting tourists."
+      ],
+      [
+        "− M · Imports",
+        "Foreign goods and services already included in spending. Subtract them once to measure domestic production."
+      ]
+    ],
+    "example": "Start with C = 65, I = 20, G = 20, X = 15 and M = 20 billion. GDP is 100 billion. Now suppose a domestic manufacturer sells a machine for 10 billion from last year’s inventory to a domestic firm. The buyer adds 10 to fixed investment and the seller records −10 in inventory investment. Current GDP is unchanged because the machine was counted when it was made."
+  },
+  "rates": {
+    "formula": "1 + real return = (1 + nominal return) ÷ (1 + inflation)",
+    "terms": [
+      [
+        "Nominal return",
+        "Growth of the money balance."
+      ],
+      [
+        "Inflation",
+        "Growth of the price of a comparable basket over the same period."
+      ],
+      [
+        "Real return",
+        "Growth of purchasing power. Enter 5% as 0.05 in this equation."
+      ]
+    ],
+    "example": "A one-year loan pays 6%. If prices were expected to rise 2%, the expected real return was 1.06/1.02 − 1 = 3.9%. If prices actually rise 8%, the realized real return is 1.06/1.08 − 1 = −1.9%. The borrower still makes the contracted dollar payment."
+  },
+  "payments": {
+    "formula": "Current account = (X − M) + net primary income + net secondary income",
+    "terms": [
+      [
+        "Trade in goods and services",
+        "Exports earn receipts from abroad. Imports pay for foreign production."
+      ],
+      [
+        "Primary income",
+        "Cross-border compensation and investment income, including interest and dividends, received less paid."
+      ],
+      [
+        "Secondary income",
+        "Current transfers received less paid, such as personal remittances."
+      ],
+      [
+        "Financial counterpart",
+        "Residents acquire foreign assets or incur liabilities to nonresidents. Official reserve assets belong in the financial account."
+      ]
+    ],
+    "example": "With exports of 40, imports of 55 and net income and transfers of +5 billion, the current account is −10. Suppose residents buy 2 of foreign assets and nonresidents acquire 12 of domestic liabilities. The financial-account balance is 2 − 12 = −10. Expressed as financing into the country, the same flows give a net inflow of +10."
+  },
+  "trilemma": {
+    "formula": "Three commitments, two independent choices",
+    "terms": [
+      [
+        "Peg + free capital movement",
+        "Domestic rates broadly follow the anchor. Capital flows put pressure on a persistent rate gap."
+      ],
+      [
+        "Peg + independent rates",
+        "Restricting cross-border movements can reduce pressure on the peg."
+      ],
+      [
+        "Free capital movement + independent rates",
+        "Let the exchange rate adjust as investors rebalance."
+      ]
+    ],
+    "example": "A central bank sells $1 billion of foreign reserves and buys home currency to defend the peg. This withdraws home currency from circulation. If it buys domestic bonds to put that liquidity back, it can offset the immediate tightening. But the rate incentive for outflows remains and its reserve stock is finite."
+  },
+  "trade": {
+    "formula": "Cost of one scan = reports per hour ÷ scans per hour",
+    "terms": [
+      [
+        "Numerator",
+        "Reports given up by moving one hour out of reporting."
+      ],
+      [
+        "Denominator",
+        "Scans gained from that hour. The ratio is reports per scan."
+      ]
+    ],
+    "example": "Ana can do 6 reports or 3 scans an hour. Ben can do 4 reports or 1 scan. Ana is faster at both. One scan costs her 2 reports and costs Ben 4. Trading a scan for 3 reports saves each side the equivalent of one report."
+  },
+  "costs": {
+    "formula": "Profit = revenue − variable cost − fixed cost",
+    "terms": [
+      [
+        "Marginal cost",
+        "Extra cost of one more batch."
+      ],
+      [
+        "Average variable cost",
+        "Total variable cost divided by batches produced."
+      ],
+      [
+        "Break-even price",
+        "At a given output, total cost per batch."
+      ]
+    ],
+    "example": "At $18 per batch, the first three batches cost $10, $14 and $18 to make. Selling three earns $54 and costs $42 in variable expenses. With $20 rent the bakery loses $8. Closing would lose the entire $20."
+  },
+  "power": {
+    "formula": "Marginal revenue = marginal cost at the interior optimum",
+    "terms": [
+      [
+        "Demand price",
+        "What buyers pay for each unit at the chosen quantity."
+      ],
+      [
+        "Marginal revenue",
+        "Change in total revenue from selling more."
+      ],
+      [
+        "Competitive benchmark",
+        "Price equals marginal cost in this model."
+      ]
+    ],
+    "example": "With price = 100 − quantity and a unit cost of $20, selling 40 gives a price of $60. Selling 41 cuts price to $59. Revenue rises from $2,400 to $2,419, only $19, while the extra unit costs $20."
+  },
+  "spillovers": {
+    "formula": "Social marginal cost = private marginal cost + external damage",
+    "terms": [
+      [
+        "Private cost",
+        "Resources used by the producer for another unit."
+      ],
+      [
+        "External damage",
+        "Additional harm borne by others."
+      ],
+      [
+        "Efficient output",
+        "Quantity where marginal benefit equals social marginal cost."
+      ]
+    ],
+    "example": "Buyers value the next unit at $45. It costs $30 to produce and causes $20 of damage. The buyer and seller can agree on a price, yet making that unit destroys $5 of total surplus."
+  },
+  "labor": {
+    "formula": "Unemployment rate = unemployed ÷ labor force × 100",
+    "terms": [
+      [
+        "Labor force",
+        "Employed plus unemployed."
+      ],
+      [
+        "Participation rate",
+        "Labor force divided by working-age population."
+      ],
+      [
+        "Employment ratio",
+        "Employed divided by working-age population."
+      ]
+    ],
+    "example": "Of 100 adults, 60 work and 10 seek work. Unemployment is 10/70 = 14.3%. If five seekers stop searching, it falls to 5/65 = 7.7%. Exactly 60 people still have jobs."
+  },
+  "welfare": {
+    "formula": "Shortage = quantity demanded − quantity supplied at a binding ceiling",
+    "terms": [
+      [
+        "Quantity demanded",
+        "Tickets buyers would take at the legal price."
+      ],
+      [
+        "Quantity traded",
+        "Here sellers supply the short side of the market."
+      ],
+      [
+        "Lost sales",
+        "Equilibrium trades minus actual trades."
+      ]
+    ],
+    "example": "At $25, buyers and sellers agree on 50 tickets. A $20 ceiling makes buyers request 60 while sellers offer 40. That means a shortage of 20, but only 10 fewer sales than before."
+  },
+  "prices": {
+    "formula": "Basket index = current basket cost ÷ base basket cost × 100",
+    "terms": [
+      [
+        "Basket cost",
+        "For each item multiply price by basket quantity, then add."
+      ],
+      [
+        "Inflation",
+        "Percentage change in an index over the chosen interval."
+      ],
+      [
+        "Weight",
+        "An item’s share of spending in the base basket."
+      ]
+    ],
+    "example": "Buy four meals at $10 and one ride pass at $60. The base basket costs $100. A 10% meal-price rise adds $4, so basket inflation is 4% if the pass price holds steady."
+  },
+  "cycle": {
+    "formula": "Output gap (%) = (actual − potential) ÷ potential × 100",
+    "terms": [
+      [
+        "Potential",
+        "A sustainable benchmark, estimated in real economies."
+      ],
+      [
+        "Demand shock",
+        "Extra planned spending at a given price level."
+      ],
+      [
+        "Cost shock",
+        "Higher short-run production cost at a given output."
+      ]
+    ],
+    "example": "Take output and prices initially at index 100. In the lab a cost shock of 10 lifts the price index to 105 and lowers output to 95. A demand boost of 10 then returns output to 100, but raises prices to 110."
+  },
+  "policy": {
+    "formula": "Simple purchases multiplier = 1 ÷ (1 − MPC)",
+    "terms": [
+      [
+        "MPC",
+        "Marginal propensity to consume: share of an extra unit of disposable income spent."
+      ],
+      [
+        "Initial impulse",
+        "New government purchases of domestic output."
+      ],
+      [
+        "Total output change",
+        "Initial impulse times the multiplier under the assumptions below."
+      ]
+    ],
+    "example": "With MPC = 0.5, an initial $10 of orders generates spending rounds of $10, $5, $2.50 and so on. Their sum approaches $20. Only the first $10 is a government purchase."
+  },
+  "growth": {
+    "formula": "Real output = hours worked × real output per hour",
+    "terms": [
+      [
+        "Hours",
+        "Total labor input during the period."
+      ],
+      [
+        "Productivity",
+        "Real output produced per hour."
+      ],
+      [
+        "Compounding",
+        "Each year’s gain applies to the previous year’s enlarged output."
+      ]
+    ],
+    "example": "With hours fixed, 2% annual productivity growth turns an output index of 100 into about 122 after ten years. At 3% it reaches about 134. The gap widens because gains compound."
+  }
+};
+const bySlug = new Map(chapters.map(chapter => [chapter.slug, chapter]));
+const nav = document.querySelector('nav');
+const article = document.querySelector('article');
+nav.innerHTML = '<div class="desktop-list">' + outlines.map(([track,slugs]) =>
+  '<h2>'+track+'</h2>'+slugs.map(slug=>'<a href="#'+slug+'">'+bySlug.get(slug).title+'</a>').join('')
+).join('') + '</div><label class="mobile-list">Choose a chapter<select>'+outlines.map(([track,slugs]) =>
+  '<optgroup label="'+track+'">'+slugs.map(slug=>'<option value="'+slug+'">'+bySlug.get(slug).title+'</option>').join('')+'</optgroup>'
+).join('')+'</select></label>';
+const chapterPicker = nav.querySelector('select');
+chapterPicker.addEventListener('change', () => {location.hash = chapterPicker.value});
 
 function chapterReading(slug) {
   const [question, sections] = readings[slug];
-  const paragraphs = sections.map(([heading, explanation]) =>
-    '<h3>' + heading + '</h3><p>' + explanation + '</p>'
+  const {formula, terms, example} = references[slug];
+  const definitions = terms.map(([term, definition]) =>
+    '<div><dt>'+term+'</dt><dd>'+definition+'</dd></div>'
   ).join('');
-  return '<section class="reading"><h2>' + question + '</h2>' + paragraphs + '</section>';
+  const reference = '<aside class="reference"><h3>'+formula+'</h3><dl>'+definitions+'</dl></aside>';
+  const narrative = sections.map(([heading, explanation],index) =>
+    '<section class="concept"><h3>'+heading+'</h3><p>'+explanation+'</p></section>'+(index===0 ? reference : '')
+  ).join('');
+  return '<section class="reading"><h2>'+question+'</h2>'+narrative+
+    '<section class="worked"><h3>Worked example</h3><p>'+example+'</p></section></section>';
 }
 
 function render(){
  const i=Math.max(0,chapters.findIndex(l=>'#'+l.slug===location.hash)),l=chapters[i];
+ chapterPicker.value = l.slug;
+ const track = outlines.find(([,slugs]) => slugs.includes(l.slug))[0];
  nav.querySelectorAll('a').forEach((a,j)=>{if(j===i)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  const controls=l.controls?l.controls.map(([name,min,max,value,unit,step],j)=>'<label class="control">'+name+' <output id="out'+j+'"></output><input type="range" min="'+min+'" max="'+max+'" value="'+value+'" step="'+(step||1)+'"></label>').join(''):'<label class="control">Policy commitments<select>'+pairs.map((p,j)=>'<option value="'+j+'">'+p+'</option>').join('')+'</select></label>';
- article.innerHTML='<div class="eyebrow">'+(i<3?'Microeconomics':'Macroeconomics')+' / Chapter '+(i+1)+' of 7</div><h1>'+l.title+'</h1><p class="intro">'+l.intro+'</p>'+chapterReading(l.slug)+'<section class="lab"><div class="labhead"><h2>'+l.lab+'</h2><button type="button">Reset</button></div><div class="grid"><div class="plot"></div><div class="controls">'+controls+'<small>Try it</small><p>'+l.try+'</p></div></div><p class="readout" aria-live="polite"></p></section><div class="lesson"><small>Takeaway</small><p>'+l.learn+'</p></div><details><summary>Inside the model</summary><p>'+l.math+'</p></details><details><summary>Check your intuition</summary><p>'+l.q+'</p><details><summary>Reveal answer</summary><p>'+l.a+'</p></details></details><a class="next" href="#'+chapters[(i+1)%chapters.length].slug+'">'+(i===6?'Return to':'Next chapter ·')+' '+chapters[(i+1)%chapters.length].title+' →</a>';
+ article.innerHTML='<div class="eyebrow">'+track+' / Chapter '+(i+1)+' of '+chapters.length+'</div><h1>'+l.title+'</h1><p class="intro">'+l.intro+'</p>'+chapterReading(l.slug)+'<section class="lab"><div class="labhead"><h2>'+l.lab+'</h2><button type="button">Reset</button></div><div class="grid"><div class="plot"></div><div class="controls">'+controls+'<small>Try it</small><p>'+l.try+'</p></div></div><p class="readout" aria-live="polite"></p></section><div class="lesson"><small>Takeaway</small><p>'+l.learn+'</p></div><details><summary>Inside the model</summary><p>'+l.math+'</p></details><details><summary>Check your intuition</summary><p>'+l.q+'</p><details><summary>Reveal answer</summary><p>'+l.a+'</p></details></details><a class="next" href="#'+chapters[(i+1)%chapters.length].slug+'">'+(i===chapters.length-1?'Return to':'Next chapter ·')+' '+chapters[(i+1)%chapters.length].title+' →</a>';
  const inputs=[...article.querySelectorAll('input,select')];
  function update(){const values=inputs.map(el=>Number(el.value));l.controls?.forEach(([, , , , unit],j)=>{article.querySelector('#out'+j).value=unit==='$'?'$'+values[j]:values[j]+unit});const [chart,result]=simulate(l.slug,values);article.querySelector('.plot').innerHTML=chart;article.querySelector('.readout').innerHTML=result}
  inputs.forEach(el=>el.addEventListener('input',update));article.querySelector('button').onclick=()=>{inputs.forEach((el,j)=>el.value=l.controls?l.controls[j][3]:0);update()};update();
