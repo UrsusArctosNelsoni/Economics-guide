@@ -69,18 +69,30 @@ article { padding-inline: var(--rail-inset); scrollbar-gutter: auto; }
   .intro { font-size: clamp(18px, 1.45cqi, 23px); }
   .plot svg { max-height: 410px; }
 }
+
+.model-note { padding: 12px 22px; font-size: .91rem; color: #47594f; line-height: 1.5; }
+.model-note strong { display: block; }
+.comparison { margin-block: 28px 12px; }
+.comparison h2 { margin-bottom: 14px; font-size: clamp(23px, 2.2vw, 31px); }
+.case-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr)); gap: 16px; }
+.case-card { padding: clamp(16px, 2vw, 26px); background: #f0f4eb; border-top: 3px solid #739280; }
+.case-card:nth-child(2) { background: #f5eee4; border-color: #b78055; }
+.case-card h3, .reading .case-card h3 { margin: 0; font: 650 1.05rem/1.4 system-ui; }
+.case-card .case-result { margin: 10px 0; font: 1.25rem/1.4 Georgia, serif; }
+.case-card p { max-width: 75ch; }
+.companion > .comparison { margin-top: 0; }
 </style>
 <header><b aria-hidden="true">∿</b> Economics Field Guide</header><main><nav aria-label="Chapters"></nav><article id="chapter" tabindex="0" aria-label="Current chapter"></article></main><script>
 'use strict';
 // Lesson controls define the slider range, default value and display unit.
 const chapters = [
-{slug:'markets',title:'Supply & demand',lab:'The coffee market',intro:'A new office brings more customers to the coffee stalls. A poor harvest makes beans scarce. Both can raise the price of coffee, but they move different curves.',controls:[['Buyer demand',-30,30,0,''],['Seller capacity',-30,30,0,'']],try:'Increase buyer demand by 20 units. At the old price, buyers want more cups than cafés will sell. Follow the intersection to the new clearing price.',learn:'An increase in demand raises both price and sales when supply slopes upward. A supply expansion raises sales and lowers price. A change in the good’s own price moves you along a curve.',math:'Daily demand is Q = 100 + demand shift − 2P. Supply is Q = capacity shift + 2P. Each slider adds cups at every price. Equating the two quantities gives the market-clearing price.',q:'What happens if demand and supply both expand by 20?',a:'Sales rise by 20 cups and price stays at $25. The two shifts match at the original price.'},
-{slug:'elasticity',title:'Price elasticity',lab:'The pricing experiment',intro:'A shop raises its price. It earns more per sale, but loses some customers. Which effect wins?',controls:[['Unit price',5,20,10,'$'],['Elasticity magnitude',0,3,1,'',0.1]],try:'Set elasticity to 0.5 and raise the price. Then repeat with elasticity at 2. Watch total revenue change direction.',learn:'With inelastic demand (magnitude below 1), a price rise increases revenue. Above 1, lost sales outweigh the higher price. Close substitutes and more time to switch usually make buyers more responsive.',math:'Quantity = 100 × (price / 10) raised to the power −elasticity. Each curve passes through 100 units at $10. Revenue is price × quantity. This model keeps elasticity constant along each curve.',q:'At an elasticity magnitude of 1, what does doubling the price do?',a:'Quantity halves, so revenue stays the same. Profit can still change because costs also matter.'},
-{slug:'tax',title:'Who pays a tax?',lab:'A tax on each ticket',intro:'A venue sends the tax payment to the government. See how much of the bill reaches ticket buyers through higher prices.',controls:[['Tax per ticket',0,20,8,'$'],['Buyer sensitivity',1,6,2,'']],try:'Increase buyer sensitivity while leaving the tax fixed. Compare the price paid by fans with the amount the venue keeps.',learn:'The side that can adjust quantity less easily bears more of the tax. The tax creates a gap between the two prices and reduces sales.',math:'Without tax, 100 tickets sell for $30. For each $1 increase, buyers cut purchases by the selected sensitivity. Sellers offer two more tickets per $1 increase in their net price. Buyer price minus seller price equals the tax.',q:'If buyers can easily switch venues, can this venue pass the whole tax on?',a:'With this upward-sloping supply curve, more responsive buyers push a larger share onto the venue.'},
-{slug:'gdp',title:'What counts in GDP?',lab:'The expenditure equation',intro:'Trace spending back to production. GDP measures the value of final goods and services produced inside a country over a period.',controls:[['Consumption',40,100,65,''],['Investment',5,45,20,''],['Government purchases',5,45,20,''],['Exports',0,40,15,''],['Imports',0,40,20,'']],try:'Add 10 to consumption and 10 to imports to represent a household buying an imported bike. Compare GDP before and after.',learn:'GDP = C + I + G + X − M. An imported bike enters consumption and imports together. The two entries cancel because the bike was produced abroad.',math:'All amounts are billions at current prices for one year. Investment includes new capital, housing and inventory changes. Government transfers are excluded from G. This accounting identity alone cannot predict how a policy changes output.',q:'A factory makes a bike this year but has not sold it. Does it count?',a:'Yes. It enters inventory investment this year. When a household later buys it, consumption rises and inventory investment falls.'},
-{slug:'rates',title:'Inflation & real rates',lab:'A saver’s purchasing power',intro:'Your bank balance grows while prices rise. Compare the dollars you earn with the basket of goods those dollars can buy.',controls:[['Nominal deposit rate',0,12,5,'%'],['Annual inflation',-3,12,3,'%']],try:'Hold the deposit rate at 5% and raise inflation above it. Watch what happens to the buying power of a $100 deposit after one year.',learn:'A positive nominal return can still mean a loss of purchasing power. Higher nominal rates raise real rates if expected inflation holds steady, typically discouraging interest-sensitive borrowing and spending.',math:'Real return = (1 + nominal rate) / (1 + inflation) − 1, with rates expressed as decimals. Using actual inflation gives a realized return. Using expected inflation gives a forward-looking estimate.',q:'If both rates equal 5%, how much extra can the saver buy?',a:'The same basket as before. The balance and the price of the basket both rise by 5%.'},
-{slug:'payments',title:'Balance of payments',lab:'Follow the cross-border flow',intro:'When a country buys more abroad than it earns abroad, how does it pay? Trace trade and income to the matching financial transaction.',controls:[['Exports',0,80,40,''],['Imports',0,80,55,''],['Net income & transfers',-30,30,5,'']],try:'Raise imports by 10. With other flows fixed, the current account declines by 10 and the required net financial inflow rises by 10.',learn:'A current-account deficit has a financial counterpart. Residents can borrow abroad, sell assets to foreign investors, or draw down foreign assets, including reserves. The identity alone tells you little about which route they use.',math:'Amounts are annual billions. Current account = exports − imports + net primary and secondary income. Assume zero capital account and statistical discrepancy. Under the IMF convention, the financial account (net acquisition of assets minus net incurrence of liabilities) equals the current account. The chart shows net inflow with the opposite sign. <a href="https://www.imf.org/-/media/files/data/statistics/bmp7/final-chapters/draft-bpm7-chapter-8-v11-financial-account.pdf">IMF financial account definitions</a>',q:'Is a trade deficit always a current-account deficit?',a:'No. Net income from abroad and transfers can more than offset a trade deficit. Only net exports enter the GDP expenditure equation directly.'},
-{slug:'trilemma',title:'The impossible trinity',lab:'Choose a policy pair',intro:'Can a central bank fix its currency, allow money to move freely across borders, and set its own interest rate? Explore the policy trilemma.',try:'Choose a fixed exchange rate and free capital flows. Then keep free flows but choose independent monetary policy. Which variable now adjusts?',learn:'In the textbook trilemma, a country can fully commit to only two of the three goals. Real economies often use partial controls, managed exchange rates, or limited monetary autonomy.',math:'With a credible peg, mobile capital and comparable risk, a persistent interest-rate gap invites flows that pressure the peg. Intervention can buy time, but reserve and balance-sheet constraints limit it.',q:'Why might a country limit capital flows?',a:'Controls can reduce arbitrage pressure, giving the central bank more room to set domestic rates while maintaining a peg.'}
+{slug:'markets',title:'Supply & demand',lab:'The coffee market',intro:'A new office brings more customers to the coffee stalls. A poor harvest makes beans scarce. Both can raise the price of coffee, but they move different curves.',controls:[['Buyer demand',-30,30,0,''],['Seller capacity',-30,30,0,'']],try:'Increase buyer demand by 20 units. At the old price, buyers want more cups than cafés will sell. Follow the intersection to the new clearing price.',learn:'An increase in demand raises both price and sales when supply slopes upward. A supply expansion raises sales and lowers price. A change in the good’s own price moves you along a curve.',math:'Daily demand is Q = 100 + demand shift − 2P. Supply is Q = capacity shift + 2P. Each slider adds cups at every price. Equating the two quantities gives the market-clearing price.'},
+{slug:'elasticity',title:'Price elasticity',lab:'The pricing experiment',intro:'A shop raises its price. It earns more per sale, but loses some customers. Which effect wins?',controls:[['Unit price',5,20,10,'$'],['Elasticity magnitude',0,3,1,'',0.1]],try:'Set elasticity to 0.5 and raise the price. Then repeat with elasticity at 2. Watch total revenue change direction.',learn:'With inelastic demand (magnitude below 1), a price rise increases revenue. Above 1, lost sales outweigh the higher price. Close substitutes and more time to switch usually make buyers more responsive.',math:'Quantity = 100 × (price / 10) raised to the power −elasticity. Each curve passes through 100 units at $10. Revenue is price × quantity. This model keeps elasticity constant along each curve.'},
+{slug:'tax',title:'Who pays a tax?',lab:'A tax on each ticket',intro:'A venue sends the tax payment to the government. See how much of the bill reaches ticket buyers through higher prices.',controls:[['Tax per ticket',0,20,8,'$'],['Buyer sensitivity',1,6,2,'']],try:'Increase buyer sensitivity while leaving the tax fixed. Compare the price paid by fans with the amount the venue keeps.',learn:'The side that can adjust quantity less easily bears more of the tax. The tax creates a gap between the two prices and reduces sales.',math:'Without tax, 100 tickets sell for $30. For each $1 increase, buyers cut purchases by the selected sensitivity. Sellers offer two more tickets per $1 increase in their net price. Buyer price minus seller price equals the tax.'},
+{slug:'gdp',title:'What counts in GDP?',lab:'The expenditure equation',intro:'Trace spending back to production. GDP measures the value of final goods and services produced inside a country over a period.',controls:[['Consumption',40,100,65,''],['Investment',5,45,20,''],['Government purchases',5,45,20,''],['Exports',0,40,15,''],['Imports',0,40,20,'']],try:'Add 10 to consumption and 10 to imports to represent a household buying an imported bike. Compare GDP before and after.',learn:'GDP = C + I + G + X − M. An imported bike enters consumption and imports together. The two entries cancel because the bike was produced abroad.',math:'All amounts are billions at current prices for one year. Investment includes new capital, housing and inventory changes. Government transfers are excluded from G. This accounting identity alone cannot predict how a policy changes output.'},
+{slug:'rates',title:'Inflation & real rates',lab:'A saver’s purchasing power',intro:'Your bank balance grows while prices rise. Compare the dollars you earn with the basket of goods those dollars can buy.',controls:[['Nominal deposit rate',0,12,5,'%'],['Annual inflation',-3,12,3,'%']],try:'Hold the deposit rate at 5% and raise inflation above it. Watch what happens to the buying power of a $100 deposit after one year.',learn:'A positive nominal return can still mean a loss of purchasing power. Higher nominal rates raise real rates if expected inflation holds steady, typically discouraging interest-sensitive borrowing and spending.',math:'Real return = (1 + nominal rate) / (1 + inflation) − 1, with rates expressed as decimals. Using actual inflation gives a realized return. Using expected inflation gives a forward-looking estimate.'},
+{slug:'payments',title:'Balance of payments',lab:'Follow the cross-border flow',intro:'When a country buys more abroad than it earns abroad, how does it pay? Trace trade and income to the matching financial transaction.',controls:[['Exports',0,80,40,''],['Imports',0,80,55,''],['Net income & transfers',-30,30,5,'']],try:'Raise imports by 10. With other flows fixed, the current account declines by 10 and the required net financial inflow rises by 10.',learn:'A current-account deficit has a financial counterpart. Residents can borrow abroad, sell assets to foreign investors, or draw down foreign assets, including reserves. The identity alone tells you little about which route they use.',math:'Amounts are annual billions. Current account = exports − imports + net primary and secondary income. Assume zero capital account and statistical discrepancy. Under the IMF convention, the financial account (net acquisition of assets minus net incurrence of liabilities) equals the current account. The chart shows net inflow with the opposite sign. <a href="https://www.imf.org/-/media/files/data/statistics/bmp7/final-chapters/draft-bpm7-chapter-8-v11-financial-account.pdf">IMF financial account definitions</a>'},
+{slug:'trilemma',title:'The impossible trinity',lab:'Choose a policy pair',intro:'Can a central bank fix its currency, allow money to move freely across borders, and set its own interest rate? Explore the policy trilemma.',try:'Choose a fixed exchange rate and free capital flows. Then keep free flows but choose independent monetary policy. Which variable now adjusts?',learn:'In the textbook trilemma, a country can fully commit to only two of the three goals. Real economies often use partial controls, managed exchange rates, or limited monetary autonomy.',math:'With a credible peg, mobile capital and comparable risk, a persistent interest-rate gap invites flows that pressure the peg. Intervention can buy time, but reserve and balance-sheet constraints limit it.'}
 ];
 const fmt=n=>Number(n.toFixed(1)).toLocaleString('en-US');
 const goals=['Fixed exchange rate','Free capital flows','Independent monetary policy'];
@@ -217,9 +229,7 @@ chapters.push(...[
     ],
     "try": "Set the price to 4. Which worker still gains?",
     "learn": "Compare relative costs before comparing productivity levels.",
-    "math": "Each person trades one scan at the selected price. Bars show gains measured in reports against producing it personally.",
-    "q": "What changes if Ben learns to perform two scans an hour?",
-    "a": "His cost falls to 2 reports per scan, equal to Ana’s. The model’s specialization gain disappears."
+    "math": "Each person trades one scan at the selected price. Bars show gains measured in reports against producing it personally."
   },
   {
     "slug": "costs",
@@ -244,9 +254,7 @@ chapters.push(...[
     ],
     "try": "Raise rent while holding price steady. Compare chosen output with profit.",
     "learn": "An unavoidable fixed cost changes profit but leaves the marginal output decision unchanged.",
-    "math": "Up to seven batches cost $10, $14, $18 and then $4 more per successive batch. Include a batch whose marginal cost equals price.",
-    "q": "Why are two and three batches equally profitable at $18?",
-    "a": "The third adds exactly $18 in revenue and cost, so it leaves profit unchanged."
+    "math": "Up to seven batches cost $10, $14, $18 and then $4 more per successive batch. Include a batch whose marginal cost equals price."
   },
   {
     "slug": "power",
@@ -264,9 +272,7 @@ chapters.push(...[
     ],
     "try": "Raise cost and compare both output levels.",
     "learn": "A seller with market power weighs the price cut on existing sales when choosing output.",
-    "math": "Linear inverse demand P = 100 − Q, continuous output, constant unit cost c, and zero fixed costs. Monopoly Q = (100 − c)/2. Competitive Q = 100 − c.",
-    "q": "Would $100 be the most profitable price?",
-    "a": "At $100 buyers demand zero units. The highest feasible price need not maximize profit."
+    "math": "Linear inverse demand P = 100 − Q, continuous output, constant unit cost c, and zero fixed costs. Monopoly Q = (100 − c)/2. Competitive Q = 100 − c."
   },
   {
     "slug": "spillovers",
@@ -284,9 +290,7 @@ chapters.push(...[
     ],
     "try": "Increase damage. See how the unpriced market quantity compares with the efficient quantity.",
     "learn": "The size of the external cost determines which marginal trades are worth making.",
-    "math": "Demand is P = 100 − Q and private marginal cost is $30. Damage per unit is constant.",
-    "q": "Does efficiency always require zero pollution?",
-    "a": "No. In this model some output creates benefits greater than its full social cost."
+    "math": "Demand is P = 100 − Q and private marginal cost is $30. Damage per unit is constant."
   },
   {
     "slug": "labor",
@@ -304,9 +308,7 @@ chapters.push(...[
     ],
     "try": "Move five seekers out of the labor force. Track all three rates.",
     "learn": "Use the denominator and participation rate to interpret an unemployment headline.",
-    "math": "Fixed population of 100. Sixty people are employed, ten initially unemployed, and thirty initially outside the labor force.",
-    "q": "What if those five seekers found jobs instead?",
-    "a": "The labor force would stay at 70, employment would rise to 65, and unemployment would fall to 5/70, or 7.1%."
+    "math": "Fixed population of 100. Sixty people are employed, ten initially unemployed, and thirty initially outside the labor force."
   },
   {
     "slug": "welfare",
@@ -324,9 +326,7 @@ chapters.push(...[
     ],
     "try": "Move the ceiling above $25. Look for the point where changing the rule stops changing sales.",
     "learn": "Always compare the legal limit with the market-clearing price first.",
-    "math": "Daily demand Q = 100 − 2P and supply Q = 2P. No black market, rationing costs or government purchases.",
-    "q": "Would raising a $15 ceiling to $20 increase or reduce sales?",
-    "a": "It raises supply from 30 to 40. Both ceilings bind, so all additional tickets can be sold."
+    "math": "Daily demand Q = 100 − 2P and supply Q = 2P. No black market, rationing costs or government purchases."
   },
   {
     "slug": "prices",
@@ -351,9 +351,7 @@ chapters.push(...[
     ],
     "try": "Raise meals to $11, then reset and raise the pass to $66. Compare the effect of the same percentage increase.",
     "learn": "A price change matters in proportion to the item’s weight in household spending.",
-    "math": "Quantities are fixed at four meals and one ride pass. Prices are compared with a $100 base-period basket.",
-    "q": "Prices rose 8% last year and 3% this year. Are prices now lower?",
-    "a": "The basket still costs more than last year. Its rate of increase slowed."
+    "math": "Quantities are fixed at four meals and one ride pass. Prices are compared with a $100 base-period basket."
   },
   {
     "slug": "cycle",
@@ -378,9 +376,7 @@ chapters.push(...[
     ],
     "try": "Apply a cost shock first, then a demand shock. Follow the price and output indexes separately.",
     "learn": "The direction of prices alongside output helps identify the shock under the model’s assumptions.",
-    "math": "Stylized index equations: demand Y = 200 + demand shift − P, short-run supply Y = P − cost shock. Potential is fixed at 100. The price index is a level, not an annual inflation rate.",
-    "q": "Could a lower output reading alone identify the shock?",
-    "a": "No. Weak demand and higher production costs can both reduce output."
+    "math": "Stylized index equations: demand Y = 200 + demand shift − P, short-run supply Y = P − cost shock. Potential is fixed at 100. The price index is a level, not an annual inflation rate."
   },
   {
     "slug": "policy",
@@ -406,9 +402,7 @@ chapters.push(...[
     ],
     "try": "Raise the MPC. Compare the first round with total additional output.",
     "learn": "Secondary spending rounds depend on how much additional income is spent domestically.",
-    "math": "Closed economy with fixed prices, spare capacity, no taxes and no offset from interest rates. This is an illustrative multiplier rather than a forecast.",
-    "q": "At MPC = 0.5, what would an equal $10 transfer do in this model?",
-    "a": "Households initially spend $5. With the same subsequent rounds, the total output increase is $10."
+    "math": "Closed economy with fixed prices, spare capacity, no taxes and no offset from interest rates. This is an illustrative multiplier rather than a forecast."
   },
   {
     "slug": "growth",
@@ -433,9 +427,7 @@ chapters.push(...[
     ],
     "try": "Compare 2% and 3% over ten years, then thirty. Watch the cumulative difference.",
     "learn": "Distinguish a higher level of output today from a higher sustained growth rate.",
-    "math": "Hours and population stay fixed. Output index equals 100 × (1 + growth/100) raised to the number of years.",
-    "q": "If population and total real GDP each grow 2%, what happens to GDP per person?",
-    "a": "It stays constant because the numerator and denominator grow in the same proportion."
+    "math": "Hours and population stay fixed. Output index equals 100 × (1 + growth/100) raised to the number of years."
   }
 ]);
 const introductions = [
@@ -458,8 +450,6 @@ const introductions = [
         "Now suppose flour becomes more expensive for every bakery in town. At yesterday’s bread price, some trays are no longer worth baking. Supply shifts inward. If demand holds steady, a higher market price encourages buyers to take fewer loaves and producers to supply some of the missing ones."
       ]
     ],
-    "q": "If the town buys fewer loaves after flour costs rise, did demand shift?",
-    "a": "The cost increase shifted supply. If buyers’ incomes, tastes and alternatives stayed the same, the higher bread price moved them along their existing demand curve.",
     "path": [
       [
         "trade",
@@ -494,8 +484,6 @@ const introductions = [
         "One household can save more by buying less. If many households cut spending together, shops may lose sales, cut staff hours and pay less income. Whether total saving rises depends on how firms, government and foreign buyers respond. This feedback is one reason an individual decision can have a different economy-wide outcome."
       ]
     ],
-    "q": "Energy prices jump once and then stay high. Must that same jump keep annual inflation high?",
-    "a": "It raises measured inflation while the comparison period includes the jump. Once both years in the comparison have the higher price, energy contributes no further inflation from that jump alone. The price level can remain high.",
     "path": [
       [
         "gdp",
@@ -1156,6 +1144,264 @@ function chapterReading(slug) {
     '<section class="worked"><h3>Worked example</h3><p>'+example+'</p></section></div></div></section>';
 }
 
+const caseComparisons = {
+  "micro-introduction": [
+    "One oven hour, two choices",
+    [
+      "An empty oven",
+      "$30 of bread sales − $18 of extra costs = $12",
+      "An extra tray earns $12 when the oven would otherwise sit idle."
+    ],
+    [
+      "A pastry order arrives",
+      "$12 from bread − $15 forgone on pastries = −$3",
+      "The tray still earns cash, but using the hour for pastries leaves the bakery $3 better off. The alternative changed the decision."
+    ]
+  ],
+  "macro-introduction": [
+    "One price jump across two years",
+    [
+      "Energy gets dearer",
+      "Index 100 → 120",
+      "If energy makes up 10% of a fixed basket and every other price stays flat, a 20% energy price jump raises the basket cost by 2%."
+    ],
+    [
+      "Energy stays expensive",
+      "Index 120 → 120",
+      "One year later the same energy costs enter both sides of the annual comparison. With every other price still flat, basket inflation is now zero, even though households still pay the higher bills."
+    ]
+  ],
+  "trade": [
+    "Who benefits at the agreed price?",
+    [
+      "Trading at 2 reports per scan",
+      "Ana saves 0 reports · Ben saves 2",
+      "Ana gives up two reports to produce a scan and receives exactly two. Ben pays two for work that would cost him four."
+    ],
+    [
+      "Trading at 3½ reports per scan",
+      "Ana gains 1½ reports · Ben gains ½",
+      "Across two scans Ben pays seven reports. Producing them himself would cost eight. The trade still saves four reports across both workers, but Ana now captures three of them."
+    ]
+  ],
+  "markets": [
+    "Two reasons coffee sales rise",
+    [
+      "Customers move into town",
+      "Demand +20 → $30 and 60 cups",
+      "At the original $25 price, cafés face a queue. Sales rise from 50 to 60 as the higher price draws more coffee onto the market."
+    ],
+    [
+      "A faster espresso machine",
+      "Capacity +20 → $20 and 60 cups",
+      "With buyer demand unchanged, cafés can now serve more at every price. Sales again reach 60, this time with a lower price."
+    ]
+  ],
+  "elasticity": [
+    "One price rise, two revenue outcomes",
+    [
+      "Few alternatives",
+      "$12 × 91.3 units ≈ $1,095",
+      "At elasticity 0.5, raising the price from $10 to $12 loses relatively few sales. Revenue rises from $1,000."
+    ],
+    [
+      "Easy switching",
+      "$12 × 69.4 units ≈ $833",
+      "At elasticity 2, the same increase sends more customers elsewhere. The extra $2 per sale cannot cover the lost volume."
+    ]
+  ],
+  "costs": [
+    "Two ways a bakery can lose money",
+    [
+      "Opening reduces the loss",
+      "$54 sales − $42 variable costs − $30 rent = −$18",
+      "At $18 per batch, baking three contributes $12 toward the rent. Closing would lose all $30."
+    ],
+    [
+      "Opening deepens the loss",
+      "$8 sales − $10 first-batch cost = −$2",
+      "At $8 per batch the very first sale adds to the loss. Later batches cost even more, so the bakery leaves the oven off and bears only the rent."
+    ]
+  ],
+  "welfare": [
+    "A ticket cap on either side of equilibrium",
+    [
+      "A $30 ceiling",
+      "50 tickets sell at $25",
+      "Sellers can still charge the clearing price. A legal maximum above that price changes neither the price paid nor the number sold."
+    ],
+    [
+      "A $15 ceiling",
+      "70 tickets requested − 30 offered = 40 unfilled requests",
+      "Only 30 tickets change hands. The cap costs the market 20 sales compared with the original 50, even though the queue is 40 tickets long."
+    ]
+  ],
+  "tax": [
+    "The same $8 ticket tax in two markets",
+    [
+      "Fans can easily switch",
+      "Fans pay $32 · venue keeps $24",
+      "With buyer sensitivity at 6, a small price rise costs the venue many sales. Fans bear $2 per ticket and the venue bears $6."
+    ],
+    [
+      "Fans have fewer alternatives",
+      "Fans pay about $35.33 · venue keeps about $27.33",
+      "At buyer sensitivity 1, fans absorb about $5.33 and the venue $2.67. The legal tax and the original $30 price are identical in both markets."
+    ]
+  ],
+  "power": [
+    "What happens to a $10 cost saving?",
+    [
+      "A competitive market",
+      "Cost $20 → $10 · price $20 → $10",
+      "Under the lab’s constant-cost assumptions, the whole saving reaches buyers. Quantity grows from 80 to 90."
+    ],
+    [
+      "A sole supplier",
+      "Cost $20 → $10 · price $60 → $55",
+      "The monopolist expands sales from 40 to 45 units. Buyers receive $5 of the cost saving per unit, while the seller earns a larger unit margin."
+    ]
+  ],
+  "spillovers": [
+    "A factory improves its filter",
+    [
+      "Before the filter",
+      "$30 production cost + $30 harm = $60 social cost",
+      "The unpriced market sells 70 units. Buyers value only the first 40 at $60 or more, so 30 additional units cost society more than they are worth."
+    ],
+    [
+      "After the filter",
+      "$30 production cost + $10 harm = $40 social cost",
+      "If the filter is already installed and the unit production cost stays fixed, efficient output rises to 60. A charge reflecting the remaining harm would now be $10 per unit."
+    ]
+  ],
+  "gdp": [
+    "Two $500 bicycle purchases",
+    [
+      "A newly made domestic bike",
+      "Consumption +$500 → GDP +$500",
+      "Assume domestic inputs and production during the current period. Household spending matches $500 of new domestic production."
+    ],
+    [
+      "A newly imported bike",
+      "Consumption +$500 − imports $500 → GDP change $0",
+      "Suppose the import and retail prices both equal $500. If a domestic shop also provides $40 of assembly, spending rises to $540 while imports stay at $500. The $40 service enters GDP."
+    ]
+  ],
+  "prices": [
+    "Follow the same basket for two years",
+    [
+      "Year one · inflation at 8%",
+      "$100.00 × 1.08 = $108.00",
+      "Households need $8 more to buy exactly the same basket. Keep $108 as the starting point for the next calculation."
+    ],
+    [
+      "Year two · inflation slows to 3%",
+      "$108.00 × 1.03 = $111.24",
+      "The annual increase shrinks to $3.24. The basket is still $11.24 dearer than two years ago because the second increase applies to the higher price."
+    ]
+  ],
+  "labor": [
+    "Five people leave unemployment",
+    [
+      "Five find work",
+      "5 job seekers ÷ 70 in the labor force = 7.1%",
+      "Start with 60 employed and 10 looking for work. Hiring five raises employment to 65 and keeps participation steady."
+    ],
+    [
+      "Five stop looking",
+      "5 job seekers ÷ 65 in the labor force = 7.7%",
+      "Employment stays at 60. Unemployment falls from 14.3% in both cases, but only the first creates jobs."
+    ]
+  ],
+  "growth": [
+    "Where did the extra output come from?",
+    [
+      "More hours worked",
+      "100 hours × 1.10 = 110 hours",
+      "At $50 of real output per hour, production grows from $5,000 to $5,500. Each hour is just as productive as before."
+    ],
+    [
+      "More output per hour",
+      "100 hours × $55 per hour = $5,500",
+      "Better tools let the same workforce reach the same output in its original hours. Productivity growth can support rising living standards even when hours stop growing."
+    ]
+  ],
+  "cycle": [
+    "Two economies with the same output gap",
+    [
+      "Households delay purchases",
+      "Demand shift −10 → output 95, price index 95",
+      "Both indexes started at 100. Weaker orders reduce output and price pressure together."
+    ],
+    [
+      "Imported energy gets dearer",
+      "Cost shock +10 → output 95, price index 105",
+      "Output again falls 5% below potential, but prices rise. Stimulating spending here would add to the initial price pressure."
+    ]
+  ],
+  "rates": [
+    "A 5% deposit under two inflation rates",
+    [
+      "Prices rise 2%",
+      "$105 ÷ 1.02 = $102.94 in starting-year dollars",
+      "A $100 deposit buys about 2.94% more goods at year-end. The bank credited $5 in interest."
+    ],
+    [
+      "Prices rise 8%",
+      "$105 ÷ 1.08 = $97.22 in starting-year dollars",
+      "The bank credits the same $5, yet purchasing power falls by about 2.78%. Compare both balances in dollars of the same year."
+    ]
+  ],
+  "policy": [
+    "A $10 purchase and a $10 transfer",
+    [
+      "The city orders repairs",
+      "$10 + $5 + $2.50 + … = $20",
+      "At an MPC of 0.5, the first $10 order buys domestic output immediately. Each income recipient then spends half of the additional income."
+    ],
+    [
+      "The city sends cash",
+      "$5 + $2.50 + $1.25 + … = $10",
+      "If recipients spend half the transfer, the first order is only $5. Under the same spare-capacity assumptions the total output increase is half as large."
+    ]
+  ],
+  "payments": [
+    "Two ways to settle a $10 import",
+    [
+      "Borrow from the supplier",
+      "Foreign liabilities +$10 → net financial inflow $10",
+      "A firm takes delivery of an imported machine on credit. The current account records −$10 today even though payment comes later."
+    ],
+    [
+      "Spend an overseas deposit",
+      "Foreign assets −$10 → net financial inflow $10",
+      "The firm pays from an existing foreign account. The country’s current account entry is identical. This time it draws down an asset and incurs no new debt."
+    ]
+  ],
+  "trilemma": [
+    "A rate cut puts pressure on a currency",
+    [
+      "Defend the peg",
+      "Local rate 3% · anchor rate 5%",
+      "Assume a credible peg, similar risk and free capital movement. Switching into the anchor currency looks attractive. The central bank can meet outflows by selling reserves, but persistent sales deplete its stock."
+    ],
+    [
+      "Let the currency float",
+      "Same 2-point rate gap · exchange rate adjusts",
+      "Selling the home currency can drive down its price today. An investor’s eventual return now depends on the exchange rate when funds come home, giving the central bank more room to maintain its own rate."
+    ]
+  ]
+};
+
+function renderComparison(slug) {
+  const [title, ...cases] = caseComparisons[slug];
+  const cards = cases.map(([name, calculation, meaning]) =>
+    '<section class="case-card"><h3>'+name+'</h3><p class="case-result">'+calculation+'</p><p>'+meaning+'</p></section>'
+  ).join('');
+  return '<section class="comparison"><h2>'+title+'</h2><div class="case-pair">'+cards+'</div></section>';
+}
+
 function renderIntroduction(chapter, track) {
   const sections = chapter.steps.map(([title, body]) =>
     '<section class="concept"><h3>'+title+'</h3><p>'+body+'</p></section>'
@@ -1166,7 +1412,7 @@ function renderIntroduction(chapter, track) {
   article.innerHTML = '<div class="eyebrow">'+track+' / Introduction</div><h1>'+chapter.title+'</h1><p class="intro">'+chapter.intro+'</p>'+
     '<section class="reading"><h2>'+chapter.question+'</h2><div class="reading-columns">'+
     '<div class="explanation">'+sections+'</div><div class="companion">'+
-    '<div class="worked"><h3>Check your reasoning</h3><p>'+chapter.q+'</p><details><summary>Reveal answer</summary><p>'+chapter.a+'</p></details></div>'+
+    renderComparison(chapter.slug)+
     '<h3>Where to go from here</h3><ul class="track-path">'+path+'</ul></div></div></section>'+
     '<a class="next" href="#'+chapter.path[0][0]+'">Begin with '+bySlug.get(chapter.path[0][0]).title+' →</a>';
 }
@@ -1182,7 +1428,7 @@ function render(){
  }
  const lessons = chapters.filter(chapter => !chapter.steps);
  const controls=l.controls?l.controls.map(([name,min,max,value,unit,step],j)=>'<label class="control">'+name+' <output id="out'+j+'"></output><input type="range" min="'+min+'" max="'+max+'" value="'+value+'" step="'+(step||1)+'"></label>').join(''):'<label class="control">Policy commitments<select>'+pairs.map((p,j)=>'<option value="'+j+'">'+p+'</option>').join('')+'</select></label>';
- article.innerHTML='<div class="eyebrow">'+track+' / Chapter '+(lessons.indexOf(l)+1)+' of '+lessons.length+'</div><h1>'+l.title+'</h1><p class="intro">'+l.intro+'</p>'+chapterReading(l.slug)+'<section class="lab"><div class="labhead"><h2>'+l.lab+'</h2><button type="button">Reset</button></div><div class="grid"><div class="plot"></div><div class="controls">'+controls+'<small>Try it</small><p>'+l.try+'</p></div></div><p class="readout" aria-live="polite"></p></section><div class="lesson"><small>Takeaway</small><p>'+l.learn+'</p></div><details><summary>Inside the model</summary><p>'+l.math+'</p></details><details><summary>Check your intuition</summary><p>'+l.q+'</p><details><summary>Reveal answer</summary><p>'+l.a+'</p></details></details><a class="next" href="#'+chapters[(i+1)%chapters.length].slug+'">'+(i===chapters.length-1?'Return to':'Next chapter ·')+' '+chapters[(i+1)%chapters.length].title+' →</a>';
+ article.innerHTML='<div class="eyebrow">'+track+' / Chapter '+(lessons.indexOf(l)+1)+' of '+lessons.length+'</div><h1>'+l.title+'</h1><p class="intro">'+l.intro+'</p>'+chapterReading(l.slug)+'<section class="lab"><div class="labhead"><h2>'+l.lab+'</h2><button type="button">Reset</button></div><div class="grid"><div class="plot"></div><div class="controls">'+controls+'<small>Try it</small><p>'+l.try+'</p></div></div><p class="readout" aria-live="polite"></p><p class="model-note"><strong>Model assumptions</strong> '+l.math+'</p></section><div class="lesson"><small>Takeaway</small><p>'+l.learn+'</p></div>'+renderComparison(l.slug)+'<a class="next" href="#'+chapters[(i+1)%chapters.length].slug+'">'+(i===chapters.length-1?'Return to':'Next chapter ·')+' '+chapters[(i+1)%chapters.length].title+' →</a>';
  const inputs=[...article.querySelectorAll('input,select')];
  function update(){const values=inputs.map(el=>Number(el.value));l.controls?.forEach(([, , , , unit],j)=>{article.querySelector('#out'+j).value=unit==='$'?'$'+values[j]:values[j]+unit});const [chart,result]=simulate(l.slug,values);article.querySelector('.plot').innerHTML=chart;article.querySelector('.readout').innerHTML=result}
  inputs.forEach(el=>el.addEventListener('input',update));article.querySelector('button').onclick=()=>{inputs.forEach((el,j)=>el.value=l.controls?l.controls[j][3]:0);update()};update();
