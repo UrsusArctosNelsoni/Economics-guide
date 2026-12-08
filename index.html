@@ -1,17 +1,60 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Economics Field Guide</title>
 <style>
-:root{--ink:#202f2b;--green:#116651;--orange:#ad4926;--line:#d4d9ce;--paper:#faf9f3;color:var(--ink);background:var(--paper);font:16px/1.55 "Instrument Sans",system-ui,sans-serif}*{box-sizing:border-box}body{margin:0}header{background:#173f35;color:white;padding:16px max(5vw,calc((100vw - 1300px)/2));font:600 20px Georgia,serif;display:flex;align-items:center;gap:14px}header b{font:28px Georgia;color:#ccdd90}main{max-width:1360px;margin:auto;display:grid;grid-template-columns:220px 1fr;gap:5%;padding:38px 4% 60px}nav{border-right:1px solid var(--line);padding-right:16px}nav h2,.eyebrow,small{font:700 11px/1.5 system-ui;letter-spacing:.13em;text-transform:uppercase;color:var(--green)}nav h2{margin:24px 0 8px}nav a{display:block;color:inherit;text-decoration:none;padding:8px 10px;border-radius:5px;font-size:14px}nav a[aria-current=page]{background:#e2ecda;color:#18513e;font-weight:700}article{min-width:0}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,serif;font-weight:normal;line-height:1.15}h1{font-size:clamp(38px,5vw,72px);letter-spacing:-.055em;margin:8px 0}h2{font-size:29px}.intro{max-width:68ch;color:#48584e;font-size:17px}.lab{margin-top:25px;background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden}.labhead{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.labhead h2{font-size:24px}button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);border-radius:5px;padding:6px 12px;background:white}button:hover,nav a:hover{background:#eef3e8}.grid{display:grid;grid-template-columns:1.55fr 1fr}.plot{background:#f5f7ef;display:flex;align-items:center;padding:12px}.plot svg{width:100%;height:auto}.controls{padding:20px}.control{display:block;margin:0 0 16px;font-size:14px;font-weight:600}.control output{float:right;color:var(--green)}input{display:block;width:100%;accent-color:var(--green);margin:10px 0}.readout{border-top:1px solid var(--line);padding:14px 22px;background:#f5f7ef;font-variant-numeric:tabular-nums}.lesson{margin:22px 0;padding-left:18px;border-left:4px solid #abc477}.lesson p,details p{margin-top:5px}details{border-block-start:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600}.next{display:inline-block;margin-top:16px;color:var(--green)}select{width:100%;padding:8px;font:inherit}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #ba652f;outline-offset:2px}@media(max-width:800px){main{display:block;padding-top:16px}nav{border:0;border-bottom:1px solid var(--line);padding:0 0 12px;margin-bottom:18px}nav h2{display:inline-block;margin:3px 7px}nav a{display:inline-block;font-size:12px;padding:3px 7px}}@media(max-width:620px){.grid{display:block}.controls{padding:15px}.labhead{padding:12px}.labhead h2{font-size:20px}}
+:root{--ink:#202f2b;--green:#116651;--orange:#ad4926;--line:#d4d9ce;--paper:#faf9f3;color:var(--ink);background:var(--paper);font:16px/1.55 "Instrument Sans",system-ui,sans-serif}*{box-sizing:border-box}body {
+  --rail-inset: clamp(16px, 1.6vw, 28px);
+  margin: 0;
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}header{background:#173f35;color:white;padding:12px var(--rail-inset);font:600 20px Georgia,serif;display:flex;align-items:center;gap:14px}header b{font:28px Georgia;color:#ccdd90}
+main {
+  display: grid;
+  grid-template-columns: clamp(220px, 20vw, 300px) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  min-height: 0;
+}
+nav {
+  padding: 20px var(--rail-inset);
+  border-right: 1px solid var(--line);
+  overflow-y: auto;
+  scrollbar-gutter: stable both-edges;
+  overscroll-behavior: contain;
+}
+nav h2:first-child { margin-top: 0; }
+nav h2,.eyebrow,small{font:700 11px/1.5 system-ui;letter-spacing:.13em;text-transform:uppercase;color:var(--green)}nav h2{margin:24px 0 8px}nav a{display:block;color:inherit;text-decoration:none;padding:8px 10px;border-radius:5px;font-size:14px}nav a[aria-current=page]{background:#e2ecda;color:#18513e;font-weight:700}
+article {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  padding: clamp(20px, 2.5vw, 40px) clamp(16px, 3.3vw, 60px) 48px;
+  overflow-wrap: break-word;
+}
+article > * { max-width: 1100px; }
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,serif;font-weight:normal;line-height:1.15}h1{font-size:clamp(38px,5vw,72px);letter-spacing:-.055em;margin:8px 0}h2{font-size:29px}.intro{max-width:68ch;color:#48584e;font-size:17px}.lab{margin-top:25px;background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden}.labhead{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.labhead h2{font-size:24px}button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);border-radius:5px;padding:6px 12px;background:white}button:hover,nav a:hover{background:#eef3e8}.grid{display:grid;grid-template-columns:1.55fr 1fr}.plot{background:#f5f7ef;display:flex;align-items:center;padding:12px}.plot svg{width:100%;height:auto}.controls{padding:20px}.control{display:block;margin:0 0 16px;font-size:14px;font-weight:600}.control output{float:right;color:var(--green)}input{display:block;width:100%;accent-color:var(--green);margin:10px 0}.readout{border-top:1px solid var(--line);padding:14px 22px;background:#f5f7ef;font-variant-numeric:tabular-nums}.lesson{margin:22px 0;padding-left:18px;border-left:4px solid #abc477}.lesson p,details p{margin-top:5px}details{border-block-start:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600}.next{display:inline-block;margin-top:16px;color:var(--green)}select{width:100%;padding:8px;font:inherit}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #ba652f;outline-offset:2px}@media(max-width:620px){.grid{display:block}.controls{padding:15px}.labhead{padding:12px}.labhead h2{font-size:20px}}
 .reading{max-width:72ch;margin:30px 0 32px;padding-top:22px;border-top:1px solid var(--line)}.reading h2{margin-bottom:20px}.reading h3{font:650 17px/1.4 system-ui;margin:20px 0 5px}.reading p{line-height:1.65}
 .reference{margin:24px 0;background:#eef3e9;border:1px solid #cad9c8;border-radius:10px;overflow:hidden}
 .reading .reference h3{margin:0;padding:16px 20px;font:600 clamp(19px,2.5vw,26px)/1.35 Georgia,serif;color:#173f35;border-bottom:1px solid #cad9c8}
 .reference dl{margin:0;padding:0 20px}.reference dl div{display:grid;grid-template-columns:minmax(120px,32%) 1fr;gap:16px;padding:11px 0}.reference dl div+div{border-top:1px solid #d4dfd3}.reference dt{font-weight:650}.reference dd{margin:0}
 .worked{margin-top:22px;padding:16px 20px;border-left:4px solid #bd824c;background:#f6eee2}.reading .worked h3{margin:0 0 6px}
-.desktop-list{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;padding-bottom:12px}.mobile-list{display:none}
-@media(max-width:800px){.desktop-list{display:none}.mobile-list{display:grid;gap:4px;font-weight:600}.mobile-list select{background:white;border:1px solid var(--line);border-radius:5px;color:var(--ink)}}
+.mobile-list{display:none}
+@media(max-width:800px){
+main { grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr); }
+nav { padding: 8px var(--rail-inset); border: 0; border-bottom: 1px solid var(--line); overflow: visible; scrollbar-gutter: auto; }
+article { padding-inline: var(--rail-inset); scrollbar-gutter: auto; }
+.desktop-list{display:none}.mobile-list{display:grid;gap:4px;font-weight:600}.mobile-list select{background:white;border:1px solid var(--line);border-radius:5px;color:var(--ink)}}
 @media(max-width:520px){.reference dl div{display:block}.reference dd{margin-top:3px}.reference dl{padding:0 14px}.reference h3{overflow-wrap:anywhere}}
-.track-path{padding-left:1.3em}.track-path li{margin:10px 0}.track-path a{color:var(--green);font-weight:600}</style>
-<header><b aria-hidden="true">∿</b> Economics Field Guide</header><main><nav aria-label="Chapters"></nav><article id="chapter"></article></main><script>
+.track-path{padding-left:1.3em}.track-path li{margin:10px 0}.track-path a{color:var(--green);font-weight:600}@media(max-width:800px) and (max-height:540px){
+  header { padding-block: 3px; }
+  .mobile-list { grid-template-columns: auto minmax(0,1fr); align-items: center; }
+}
+.lab { container-type: inline-size; }
+@container (max-width: 640px) { .grid { grid-template-columns: minmax(0,1fr); } }
+</style>
+<header><b aria-hidden="true">∿</b> Economics Field Guide</header><main><nav aria-label="Chapters"></nav><article id="chapter" tabindex="0" aria-label="Current chapter"></article></main><script>
 'use strict';
 // Lesson controls define the slider range, default value and display unit.
 const chapters = [
@@ -1126,6 +1169,6 @@ function render(){
  function update(){const values=inputs.map(el=>Number(el.value));l.controls?.forEach(([, , , , unit],j)=>{article.querySelector('#out'+j).value=unit==='$'?'$'+values[j]:values[j]+unit});const [chart,result]=simulate(l.slug,values);article.querySelector('.plot').innerHTML=chart;article.querySelector('.readout').innerHTML=result}
  inputs.forEach(el=>el.addEventListener('input',update));article.querySelector('button').onclick=()=>{inputs.forEach((el,j)=>el.value=l.controls?l.controls[j][3]:0);update()};update();
 }
-window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});render();
+window.addEventListener('hashchange',()=>{render();article.scrollTop=0});render();
 
 </script></html>
