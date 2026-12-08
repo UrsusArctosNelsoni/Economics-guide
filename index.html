@@ -33,9 +33,9 @@ article {
   padding: clamp(20px, 2.5vw, 40px) clamp(16px, 3.3vw, 60px) 48px;
   overflow-wrap: break-word;
 }
-article > * { max-width: 1100px; }
-h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,serif;font-weight:normal;line-height:1.15}h1{font-size:clamp(38px,5vw,72px);letter-spacing:-.055em;margin:8px 0}h2{font-size:29px}.intro{max-width:68ch;color:#48584e;font-size:17px}.lab{margin-top:25px;background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden}.labhead{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.labhead h2{font-size:24px}button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);border-radius:5px;padding:6px 12px;background:white}button:hover,nav a:hover{background:#eef3e8}.grid{display:grid;grid-template-columns:1.55fr 1fr}.plot{background:#f5f7ef;display:flex;align-items:center;padding:12px}.plot svg{width:100%;height:auto}.controls{padding:20px}.control{display:block;margin:0 0 16px;font-size:14px;font-weight:600}.control output{float:right;color:var(--green)}input{display:block;width:100%;accent-color:var(--green);margin:10px 0}.readout{border-top:1px solid var(--line);padding:14px 22px;background:#f5f7ef;font-variant-numeric:tabular-nums}.lesson{margin:22px 0;padding-left:18px;border-left:4px solid #abc477}.lesson p,details p{margin-top:5px}details{border-block-start:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600}.next{display:inline-block;margin-top:16px;color:var(--green)}select{width:100%;padding:8px;font:inherit}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #ba652f;outline-offset:2px}@media(max-width:620px){.grid{display:block}.controls{padding:15px}.labhead{padding:12px}.labhead h2{font-size:20px}}
-.reading{max-width:72ch;margin:30px 0 32px;padding-top:22px;border-top:1px solid var(--line)}.reading h2{margin-bottom:20px}.reading h3{font:650 17px/1.4 system-ui;margin:20px 0 5px}.reading p{line-height:1.65}
+article { container: chapter / inline-size; }
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,serif;font-weight:normal;line-height:1.15}h1{font-size:clamp(38px,5vw,72px);letter-spacing:-.055em;margin:8px 0}h2{font-size:29px}.intro{max-width:92ch;color:#48584e;font-size:17px}.lab{margin-top:25px;background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden}.labhead{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.labhead h2{font-size:24px}button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);border-radius:5px;padding:6px 12px;background:white}button:hover,nav a:hover{background:#eef3e8}.grid{display:grid;grid-template-columns:1.55fr 1fr}.plot{background:#f5f7ef;display:flex;align-items:center;padding:12px}.plot svg{width:100%;height:auto}.controls{padding:20px}.control{display:block;margin:0 0 16px;font-size:14px;font-weight:600}.control output{float:right;color:var(--green)}input{display:block;width:100%;accent-color:var(--green);margin:10px 0}.readout{border-top:1px solid var(--line);padding:14px 22px;background:#f5f7ef;font-variant-numeric:tabular-nums}.lesson{margin:22px 0;padding-left:18px;border-left:4px solid #abc477}.lesson p,details p{margin-top:5px}details{border-block-start:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600}.next{display:inline-block;margin-top:16px;color:var(--green)}select{width:100%;padding:8px;font:inherit}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #ba652f;outline-offset:2px}@media(max-width:620px){.grid{display:block}.controls{padding:15px}.labhead{padding:12px}.labhead h2{font-size:20px}}
+.reading{margin:30px 0 32px;padding-top:22px;border-top:1px solid var(--line)}.reading h2{margin-bottom:20px}.reading h3{font:650 17px/1.4 system-ui;margin:20px 0 5px}.reading p{line-height:1.65}
 .reference{margin:24px 0;background:#eef3e9;border:1px solid #cad9c8;border-radius:10px;overflow:hidden}
 .reading .reference h3{margin:0;padding:16px 20px;font:600 clamp(19px,2.5vw,26px)/1.35 Georgia,serif;color:#173f35;border-bottom:1px solid #cad9c8}
 .reference dl{margin:0;padding:0 20px}.reference dl div{display:grid;grid-template-columns:minmax(120px,32%) 1fr;gap:16px;padding:11px 0}.reference dl div+div{border-top:1px solid #d4dfd3}.reference dt{font-weight:650}.reference dd{margin:0}
@@ -53,6 +53,22 @@ article { padding-inline: var(--rail-inset); scrollbar-gutter: auto; }
 }
 .lab { container-type: inline-size; }
 @container (max-width: 640px) { .grid { grid-template-columns: minmax(0,1fr); } }
+
+/* Two reading columns only when the lesson itself has room for both. */
+@container chapter (min-width: 900px) {
+  .reading-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: clamp(28px, 3cqi, 64px);
+    align-items: start;
+  }
+  .reading-columns > div > :first-child,
+  .explanation > .concept:first-child h3 { margin-top: 0; }
+  .reading, .lesson, .readout { font-size: clamp(17px, 1.25cqi, 20px); }
+  .reading h3 { font-size: 1.1em; }
+  .intro { font-size: clamp(18px, 1.45cqi, 23px); }
+  .plot svg { max-height: 410px; }
+}
 </style>
 <header><b aria-hidden="true">∿</b> Economics Field Guide</header><main><nav aria-label="Chapters"></nav><article id="chapter" tabindex="0" aria-label="Current chapter"></article></main><script>
 'use strict';
@@ -1132,11 +1148,12 @@ function chapterReading(slug) {
     '<div><dt>'+term+'</dt><dd>'+definition+'</dd></div>'
   ).join('');
   const reference = '<aside class="reference"><h3>'+formula+'</h3><dl>'+definitions+'</dl></aside>';
-  const narrative = sections.map(([heading, explanation],index) =>
-    '<section class="concept"><h3>'+heading+'</h3><p>'+explanation+'</p></section>'+(index===0 ? reference : '')
+  const narrative = sections.map(([heading, explanation]) =>
+    '<section class="concept"><h3>'+heading+'</h3><p>'+explanation+'</p></section>'
   ).join('');
-  return '<section class="reading"><h2>'+question+'</h2>'+narrative+
-    '<section class="worked"><h3>Worked example</h3><p>'+example+'</p></section></section>';
+  return '<section class="reading"><h2>'+question+'</h2><div class="reading-columns">'+
+    '<div class="explanation">'+narrative+'</div><div class="companion">'+reference+
+    '<section class="worked"><h3>Worked example</h3><p>'+example+'</p></section></div></div></section>';
 }
 
 function renderIntroduction(chapter, track) {
@@ -1147,9 +1164,10 @@ function renderIntroduction(chapter, track) {
     '<li><a href="#'+slug+'">'+bySlug.get(slug).title+'</a><br>'+purpose+'</li>'
   ).join('');
   article.innerHTML = '<div class="eyebrow">'+track+' / Introduction</div><h1>'+chapter.title+'</h1><p class="intro">'+chapter.intro+'</p>'+
-    '<section class="reading"><h2>'+chapter.question+'</h2>'+sections+
+    '<section class="reading"><h2>'+chapter.question+'</h2><div class="reading-columns">'+
+    '<div class="explanation">'+sections+'</div><div class="companion">'+
     '<div class="worked"><h3>Check your reasoning</h3><p>'+chapter.q+'</p><details><summary>Reveal answer</summary><p>'+chapter.a+'</p></details></div>'+
-    '<h3>Where to go from here</h3><ul class="track-path">'+path+'</ul></section>'+
+    '<h3>Where to go from here</h3><ul class="track-path">'+path+'</ul></div></div></section>'+
     '<a class="next" href="#'+chapter.path[0][0]+'">Begin with '+bySlug.get(chapter.path[0][0]).title+' →</a>';
 }
 
